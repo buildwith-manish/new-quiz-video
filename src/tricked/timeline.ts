@@ -37,7 +37,7 @@ const build = (): Scene[] => {
     const timerAt = readSec(q);
     push({kind: 'question', level, q, bonus, timerSec, timerAt, revealAt: timerAt + timerSec}, timerAt + timerSec + REVEAL_SEC);
   };
-  push({kind: 'hook'}, 6);
+  push({kind: 'hook'}, 10);
   episode.levels.forEach((l, i) => {
     push({kind: 'level', level: i}, 3);
     l.rounds.forEach((q) => ask(q, i, l.timerSec, false));

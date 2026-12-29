@@ -94,18 +94,44 @@ const QuestionScene: React.FC<{s: Ask; t: number}> = ({s, t}) => {
   );
 };
 
-const Hook: React.FC<{t: number}> = ({t}) => (
-  <>
-    <Box x={90} y={140} w={1100} h={250} style={{flexDirection: 'column', fontSize: 112, fontWeight: 800, lineHeight: 1.05, ...enterStyle(t, 0.1, 40)}}>
-      <div>Don’t Get</div>
-      <div style={{color: CYAN}}>Tricked!</div>
-    </Box>
-    <Box x={140} y={440} w={1000} h={60} style={{fontSize: 38, fontWeight: 700, ...enterStyle(t, 1)}}>I’ve already picked. Don’t say what I say.</Box>
-    <Box x={140} y={510} w={1000} h={60} style={{fontSize: 32, fontWeight: 600, opacity: 0.85}}>
-      <div style={enterStyle(t, 2)}>One point every time you dodge my answer. 50 to win.</div>
-    </Box>
-  </>
-);
+/** Intro: a practice round first (ask, count, trick), then the title and the stakes. Seconds. */
+const HOOK = {reveal: 3.4, title: 5.6};
+
+const Hook: React.FC<{t: number}> = ({t}) => {
+  const since = t - HOOK.reveal;
+  if (t < HOOK.title) {
+    const left = Math.ceil(HOOK.reveal - t);
+    const out = clamp01((t - (HOOK.title - 0.25)) / 0.25);
+    return (
+      <div style={{position: 'absolute', inset: 0, opacity: 1 - out, transform: `scale(${1 + 0.08 * out})`}}>
+        <Box x={90} y={70} w={1100} h={50} style={{fontSize: 34, fontWeight: 700, color: CYAN, ...enterStyle(t, 0)}}>Quick test. Say it out loud.</Box>
+        <Box x={90} y={140} w={1100} h={140} style={{fontSize: 82, fontWeight: 800, ...enterStyle(t, 0.2, 30)}}>Name a color.</Box>
+        <Hidden t={t} since={since} text="Blue" {...CARD} size={128} delay={0.1} />
+        {since < 0 ? (
+          t > 0.4 && (
+            <Box key={left} x={540} y={595} w={200} h={90} style={{fontSize: 80, fontWeight: 800, color: CYAN, transform: `scale(${1.5 - 0.5 * pop(t, Math.max(0.4, HOOK.reveal - left), 0.35, 0.3)})`}}>{Math.min(3, left)}</Box>
+          )
+        ) : (
+          <Box x={240} y={604} w={800} h={70} style={{...glass(35, '255,90,110'), fontSize: 36, fontWeight: 800, ...enterStyle(since, 0.45, 30)}}>Said blue? You got tricked.</Box>
+        )}
+      </div>
+    );
+  }
+  const u = t - HOOK.title;
+  const word = (text: string, at: number, y: number, color: string) => (
+    <Box x={90} y={y} w={1100} h={150} style={{fontSize: 146, fontWeight: 800, color, lineHeight: 1, opacity: clamp01(pop(u, at, 0.3, 0) * 1.5), transform: `scale(${2.2 - 1.2 * pop(u, at, 0.5, 0.25)})`}}>{text}</Box>
+  );
+  return (
+    <>
+      {word('Don’t Get', 0, 105, '#fff')}
+      {word('Tricked!', 0.3, 255, CYAN)}
+      <Box x={90} y={440} w={1100} h={60} style={{fontSize: 38, fontWeight: 700, ...enterStyle(u, 0.9)}}>I’ve already picked. Don’t say what I say.</Box>
+      {['45 questions', '5 bonus rounds', '50 points'].map((label, i) => (
+        <Box key={label} x={190 + i * 310} y={546} w={280} h={76} style={{...glass(38, '56,225,255'), fontSize: 32, fontWeight: 800, ...enterStyle(u, 1.5 + i * 0.25, 40)}}>{label}</Box>
+      ))}
+    </>
+  );
+};
 
 const LevelCard: React.FC<{t: number; level: number}> = ({t, level}) => (
   <Box x={240} y={170} w={800} h={380} style={{...glass(56), flexDirection: 'column', gap: 24, ...enterStyle(t, 0, 50)}}>
@@ -131,6 +157,15 @@ const Ranks: React.FC<{t: number}> = ({t}) => (
 );
 
 const sfxFor = (s: Scene): SfxEvent[] => {
+  if (s.kind === 'hook') {
+    return [
+      ...[3, 2, 1].map((n): SfxEvent => ({sfx: n === 1 ? 'tick-urgent' : 'tick', at: HOOK.reveal - n, volume: 0.6})),
+      {sfx: 'reveal-soft', at: HOOK.reveal},
+      {sfx: 'thump', at: HOOK.reveal + 0.45, volume: 0.5},
+      {sfx: 'whoosh', at: HOOK.title - 0.2, volume: 0.6},
+      {sfx: 'thump', at: HOOK.title + 0.3, volume: 0.6},
+    ];
+  }
   if (s.kind !== 'question') return [{sfx: 'swoosh-soft', at: 0, volume: 0.5}];
   const out: SfxEvent[] = [{sfx: 'swoosh-soft', at: 0, volume: 0.45}];
   for (let left = 3; left >= 1; left--) out.push({sfx: left === 1 ? 'tick-urgent' : 'tick', at: s.revealAt - left, volume: 0.6});
@@ -154,7 +189,7 @@ export const Tricked: React.FC = () => {
           {s.kind === 'question' && <QuestionScene key={s.from} s={s} t={t} />}
           {s.kind === 'ranks' && <Ranks t={t} />}
         </div>
-        {(s.kind === 'hook' || s.kind === 'ranks') && <Img src={staticFile('brand/quiz-matrix-bulb.png')} style={{position: 'absolute', left: 36, top: 30, width: 96, height: 96}} />}
+        {((s.kind === 'hook' && t >= HOOK.title) || s.kind === 'ranks') && <Img src={staticFile('brand/quiz-matrix-bulb.png')} style={{position: 'absolute', left: 36, top: 30, width: 96, height: 96}} />}
       </div>
       {(s.kind === 'question' || s.kind === 'level') && (
         <div style={{position: 'absolute', right: 112, top: 96}}>
