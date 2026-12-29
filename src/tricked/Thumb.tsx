@@ -28,7 +28,7 @@ export const TrickedThumb: React.FC = () => {
       <div style={{...line, top: 26}}>DON’T GET</div>
       <div style={{...line, top: 228, color: CYAN}}>TRICKED!</div>
       {card('A', 'PEANUT', 88, -3, '#fff')}
-      {card('B', 'HAZELNUT', 692, 3, CYAN)}
+      {card('B', 'HAZELNUT', 692, 3, '#fff')}
       <div style={{position: 'absolute', left: 570, top: 488, width: 140, height: 140, borderRadius: '50%', background: INK, border: `6px solid ${CYAN}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 56}}>NUT?</div>
       <Img src={staticFile('brand/quiz-matrix-bulb.png')} style={{position: 'absolute', left: 30, top: 28, width: 130, height: 130}} />
     </AbsoluteFill>

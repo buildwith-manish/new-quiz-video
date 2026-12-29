@@ -34,7 +34,7 @@ const Mark: React.FC<{ok: boolean; k: number}> = ({ok, k}) => (
 );
 
 /** One of the two answer cards. `since` = seconds after the reveal (negative before it). */
-const Card: React.FC<{t: number; side: 'A' | 'B'; text: string; ok: boolean; since: number}> = ({t, side, text, ok, since}) => {
+const Card: React.FC<{t: number; side: 'A' | 'B'; text: string; ok: boolean; since: number; size: number}> = ({t, side, text, ok, since, size}) => {
   const revealed = since >= 0;
   const k = pop(since, 0, 0.55, 0.32);
   const gone = revealed ? clamp01((since - 0.15) / 0.55) : 0;
@@ -43,7 +43,6 @@ const Card: React.FC<{t: number; side: 'A' | 'B'; text: string; ok: boolean; sin
   const transform = lit
     ? `translateY(${-16 * k}px) scale(${1 + 0.09 * k})`
     : `translateX(${shake}px) scale(${1 - 0.07 * gone})`;
-  const size = text.length <= 5 ? 96 : text.length <= 9 ? 72 : 56;
   return (
     <div style={{position: 'absolute', left: side === 'A' ? 90 : 670, top: 306, width: 520, height: 260, zIndex: lit ? 2 : 1, ...enterStyle(t, side === 'A' ? 0.25 : 0.36, 40)}}>
       <div style={{position: 'absolute', inset: 0, transform, opacity: 1 - 0.68 * (ok ? 0 : gone)}}>
@@ -72,6 +71,9 @@ const QuestionScene: React.FC<{s: Ask; t: number}> = ({s, t}) => {
   const rule = q.banned ? `Banned: ${q.banned.join(', ')}` : q.rule;
   const a = q.side === 'A' ? q.correct : q.trap;
   const b = q.side === 'B' ? q.correct : q.trap;
+  /** Same size on both cards, so the type never hints at the answer. */
+  const longest = Math.max(a.length, b.length);
+  const size = longest <= 5 ? 92 : longest <= 9 ? 72 : 56;
   return (
     <>
       <Box x={56} y={44} w={330} h={52} style={{...glass(26), fontSize: 24, fontWeight: 700, gap: 10}}>
@@ -89,8 +91,8 @@ const QuestionScene: React.FC<{s: Ask; t: number}> = ({s, t}) => {
           <div style={{...glass(23, '255,90,110'), padding: '7px 26px', fontSize: 26, fontWeight: 700}}>{rule}</div>
         </Box>
       )}
-      <Card t={t} side="A" text={a} ok={q.side === 'A'} since={since} />
-      <Card t={t} side="B" text={b} ok={q.side === 'B'} since={since} />
+      <Card t={t} side="A" text={a} ok={q.side === 'A'} since={since} size={size} />
+      <Card t={t} side="B" text={b} ok={q.side === 'B'} since={since} size={size} />
       {since < 0 ? (
         <div style={{opacity: clamp01((t - s.timerAt + 0.3) / 0.3)}}>
           <div style={{position: 'absolute', left: 170, top: 624, width: 840, height: 18, borderRadius: 9, background: 'rgba(255,255,255,0.14)', overflow: 'hidden'}}>
