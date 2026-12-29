@@ -28,11 +28,11 @@ def clock(b):  # level 3: hand position
             + circle(256, 270, 185, '#FF6B57') + circle(256, 270, 148, '#FFF7E6') + ticks + path('M256 270V170', w=18) + path(hand, w=18) + circle(256, 270, 15, INK))
 
 def snowman(b):  # level 5 (37): one button fewer
-    buttons = (310, 362) if b else (310, 362, 414)
+    buttons = (320, 384) if b else (320, 384, 448)
     return (circle(256, 365, 120, '#EAF4FF') + circle(256, 185, 92, '#EAF4FF') + path('M138 320L55 255M374 320L457 255', w=14)
             + path('M180 115H332V98H308V35H204V98H180Z', '#2E3A59') + circle(222, 170, 12, INK) + circle(290, 170, 12, INK)
             + path('M256 195L345 215L256 228Z', '#FF9F0A') + path('M175 250Q256 290 337 250L345 280Q256 325 167 280Z', '#F5413D')
-            + ''.join(circle(256, y, 23, INK) for y in buttons))
+            + ''.join(circle(256, y, 24, INK) for y in buttons))
 
 def bee(b):  # level 4 (28): one stripe fewer
     xs = (200, 290) if b else (175, 245, 315)
@@ -224,10 +224,10 @@ def stroke(d, color, w):
 def panda(b):  # 20: left eye winks
     def eye(x, wink=False):
         if wink:
-            return stroke(f'M{x - 32} 262Q{x} 226 {x + 32} 262', '#FFFFFF', 13)
-        return circle(x, 252, 30, '#FFFFFF', 0) + circle(x + 2, 256, 15, INK, 0) + circle(x + 8, 249, 5, '#fff', 0)
+            return stroke(f'M{x - 38} 264Q{x} 220 {x + 38} 264', '#FFFFFF', 16)
+        return circle(x, 252, 38, '#FFFFFF', 0) + circle(x + 2, 256, 19, INK, 0) + circle(x + 9, 248, 6, '#fff', 0)
     return (circle(120, 120, 60, '#34416A') + circle(392, 120, 60, '#34416A') + circle(256, 268, 172, '#FFFFFF')
-            + ellipse(178, 262, 52, 66, INK, 0, 20) + ellipse(334, 262, 52, 66, INK, 0, -20) + eye(176, b) + eye(336)
+            + ellipse(178, 262, 60, 74, INK, 0, 20) + ellipse(334, 262, 60, 74, INK, 0, -20) + eye(176, b) + eye(336)
             + ellipse(256, 328, 36, 25, INK, 0) + ellipse(246, 321, 10, 5, '#fff', 0) + path('M256 350V368Q238 392 212 378M256 368Q274 392 300 378', w=10)
             + ellipse(120, 340, 22, 14, '#FF9A8A', 0) + ellipse(392, 340, 22, 14, '#FF9A8A', 0))
 
@@ -296,6 +296,179 @@ def cactus(b):  # 27: right arm lower
             + path('M142 410H370L348 495H164Z', '#D9541E') + rect(130, 392, 252, 40, '#E8703A', 12))
 
 ART.update({20: panda, 21: star, 22: owl, 23: cookie, 24: teapot, 25: penguin, 26: key, 27: cactus})
+
+# ---------------------------------------------------------------- LEVEL 4 (29-36)
+def lion(b):  # 29: fewer whiskers
+    els = ['<circle cx="256" cy="262" r="165" {S}/>'] + [f'<circle cx="{pt(256, 262, 150, a)[0]:.0f}" cy="{pt(256, 262, 150, a)[1]:.0f}" r="58" {{S}}/>' for a in range(0, 360, 30)]
+    L = [(206, 306, 92, 268), (200, 324, 88, 324), (206, 342, 92, 380)]
+    keep = [L[1]] if b else L
+    whisk = ''.join(line(x1, y1, x2, y2, 8) + line(512 - x1, y1, 512 - x2, y2, 8) for x1, y1, x2, y2 in keep)
+    return (union(els, '#D9731F') + circle(150, 135, 36, '#FFC15E', 10) + circle(362, 135, 36, '#FFC15E', 10) + circle(150, 135, 16, '#FF9A8A', 0) + circle(362, 135, 16, '#FF9A8A', 0)
+            + circle(256, 268, 124, '#FFC15E') + ellipse(256, 322, 72, 50, '#FFF1D0', 9) + path('M230 288H282L256 316Z', '#FF6B8A', 8)
+            + path('M256 316V336Q238 356 216 342M256 336Q274 356 296 342', w=9) + circle(207, 238, 15, INK, 0) + circle(305, 238, 15, INK, 0)
+            + circle(212, 232, 5, '#fff', 0) + circle(310, 232, 5, '#fff', 0) + whisk)
+
+def burger(b):  # 30: right sesame patch missing
+    patches = [[(150, 200), (190, 160), (185, 218), (118, 235)], [(256, 128), (228, 178), (286, 172), (256, 220)],
+               [(335, 150), (375, 192), (325, 198), (362, 235), (298, 225)]]
+    seeds = ''
+    for pi, pa in enumerate(patches):
+        if b and pi == 2:
+            continue
+        for i, (x, y) in enumerate(pa):
+            seeds += ellipse(x, y, 23, 11, '#FFF1D0', 0, (i * 47 + pi * 20) % 180)
+    wave = 'M60 268' + ''.join(f'Q{x + 14} 302 {x + 28} 270' for x in range(60, 400, 28)) + 'V248H60Z'
+    return g(rect(80, 395, 352, 72, '#E8A04C', 32) + rect(58, 335, 396, 64, '#7A4B2A', 32) + rect(74, 298, 364, 42, '#F5413D', 20)
+             + path('M85 280H427L392 334L352 298L300 346L256 298L212 340L160 298L120 332Z', '#FFC83D') + path(wave, '#7ED957', 10)
+             + path('M70 250Q70 90 256 90Q442 90 442 250Z', '#E8A04C') + seeds + shine('M100 210Q104 150 150 120'), 'translate(0 -10)')
+
+def guitar(b):  # 31: one tuning peg missing
+    pegs = [(136, 44), (136, 122), (376, 44)] + ([] if b else [(376, 122)])
+    peg = lambda x, y: line(186 if x < 256 else 326, y, x, y, 18, '#CBD5E1') + circle(x, y, 33, '#FFD23F', 10)
+    body = union(['<ellipse cx="256" cy="312" rx="100" ry="76" {S}/>', '<ellipse cx="256" cy="398" rx="136" ry="96" {S}/>'], '#E0802B')
+    return g(''.join(peg(*p) for p in pegs) + rect(232, 120, 48, 190, '#E8A85F', 6, 10) + rect(176, 6, 160, 156, '#6B3E26', 18)
+             + ''.join(line(232, y, 280, y, 5) for y in (180, 220, 260)) + body + circle(256, 366, 38, INK, 10) + circle(256, 366, 47, 'none', 8).replace(INK, '#6B3E26')
+             + rect(206, 448, 100, 20, '#6B3E26', 8, 8) + ''.join(line(x, 130, x, 448, 3, '#EAF4FF') for x in (245, 256, 267)),
+             'translate(262 272) rotate(32) scale(.84) translate(-256 -250)')
+
+def turtle(b):  # 32: one shell tile a different colour
+    odd = 5
+    flip_ = ''.join(ellipse(x, y, 54, 30, '#7ED957', 12, a) for x, y, a in ((110, 190, 35), (402, 190, -35), (112, 385, -35), (400, 385, 35)))
+    tile = lambda x, y, c: path('M' + 'L'.join(f'{pt(x, y, 44, 60 * i)[0]:.1f} {pt(x, y, 44, 60 * i)[1]:.1f}' for i in range(6)) + 'Z', c, 8)
+    tiles = tile(256, 285, '#8BDC6A')
+    for k in range(6):
+        x, y = pt(256, 285, 86, 30 + 60 * k)
+        tiles += tile(x, y, '#FFD23F' if (b and k == odd) else '#8BDC6A')
+    return (flip_ + path('M236 440L256 490L276 440Z', '#7ED957') + circle(256, 100, 48, '#7ED957') + ellipse(256, 285, 150, 160, '#2E9E4F') + tiles
+            + circle(240, 94, 7, INK, 0) + circle(272, 94, 7, INK, 0))
+
+def camera(b):  # 33: no flash
+    flash = '' if b else rect(50, 78, 142, 100, '#E5E9F0', 16, 11) + rect(68, 94, 106, 64, '#FFE066', 8, 0)
+    return g(flash + path('M180 175L202 128H312L334 175Z', '#3D7BFF') + rect(386, 136, 54, 38, '#F5413D', 10, 10) + rect(50, 168, 412, 262, '#3D7BFF', 46)
+             + rect(58, 212, 396, 36, '#EAF4FF', 0, 0) + circle(256, 322, 104, '#CBD5E1') + circle(256, 322, 78, '#2E3A59', 8) + circle(256, 322, 52, '#38BDF8', 6)
+             + circle(256, 322, 24, INK, 0) + circle(232, 298, 11, '#fff', 0) + circle(98, 292, 16, '#FFD23F', 8), 'translate(0 -18)')
+
+def strawberry(b):  # 34: fewer seeds
+    seeds = [(172, 232), (256, 222), (340, 232), (130, 292), (210, 292), (300, 292), (382, 292), (172, 352), (256, 346), (340, 352), (256, 412)]
+    gone = {1, 4, 9, 10} if b else set()
+    sd = ''.join(ellipse(x, y, 17, 26, '#FFE066', 0, (i * 23) % 40 - 20) for i, (x, y) in enumerate(seeds) if i not in gone)
+    return (path('M256 140V70', w=14) + path('M256 465Q110 380 90 250Q85 170 160 160Q210 150 256 178Q302 150 352 160Q427 170 422 250Q402 380 256 465Z', '#F5413D')
+            + sd + path('M256 178Q200 200 146 156Q200 150 215 120Q235 150 256 118Q277 150 297 120Q312 150 366 156Q312 200 256 178Z', '#34A853')
+            + shine('M120 215Q122 185 150 172'))
+
+def shoe(b):  # 35: crossed laces become straight bars
+    P, Q = (205, 190), (330, 285)
+    c = [(P[0] + t * (Q[0] - P[0]), P[1] + t * (Q[1] - P[1])) for t in (.1, .37, .63, .9)]
+    nx, ny = 0.605 * 32, -0.796 * 32
+    d = lambda p, q: f'M{p[0]:.0f} {p[1]:.0f}L{q[0]:.0f} {q[1]:.0f}'
+    if b:
+        ds = [d((x - nx, y - ny), (x + nx, y + ny)) for x, y in c]
+    else:
+        ds = []
+        for (x1, y1), (x2, y2) in zip(c, c[1:]):
+            ds += [d((x1 - nx, y1 - ny), (x2 + nx, y2 + ny)), d((x1 + nx, y1 + ny), (x2 - nx, y2 - ny))]
+    return g(path('M178 195L196 120Q232 100 262 150L246 178Z', '#2E56C9') + path('M70 395V245Q70 205 105 198L172 184Q205 150 245 160L305 248Q335 295 420 318Q466 332 466 395Z', '#3D7BFF')
+             + path('M120 350Q250 300 410 368', w=0, fill='none').replace('stroke-width="0"', 'stroke-width="14"').replace(INK, '#FFFFFF')
+             + tubes(ds, '#FFFFFF', 11, 6) + path('M48 392H478Q484 450 440 456H86Q44 450 48 392Z', '#F4F7FB'), 'translate(0 -25)')
+
+def backpack(b):  # 36: no zip pull
+    pull = '' if b else rect(322, 200, 38, 34, '#FFC83D', 9, 9) + tube('M341 238V292', '#FFC83D', 24, 9) + circle(341, 292, 4, INK, 0)
+    zip_ = f'<path d="M132 216H380" fill="none" stroke="{INK}" stroke-width="10" stroke-dasharray="9 7"/>'
+    return (tube('M205 80Q205 22 256 22Q307 22 307 80', '#6B3E9E', 16, 10) + ellipse(106, 365, 30, 74, '#8A5CF0') + ellipse(406, 365, 30, 74, '#8A5CF0')
+            + path('M108 150Q108 72 256 72Q404 72 404 150V425Q404 470 360 470H152Q108 470 108 425Z', '#A77BFF') + rect(150, 290, 212, 150, '#8A5CF0', 36)
+            + path('M170 330H342', w=7).replace('stroke-width="7"', 'stroke-width="7" stroke-dasharray="8 8"') + circle(256, 385, 20, '#FFC83D', 8) + zip_ + pull + shine('M140 150Q150 110 200 100'))
+
+ART.update({29: lion, 30: burger, 31: guitar, 32: turtle, 33: camera, 34: strawberry, 35: shoe, 36: backpack})
+
+# ---------------------------------------------------------------- LEVEL 5 (38-45)
+def fox(b):  # 38: left ear tip a different colour
+    def ear(mirror, tip):
+        k = (lambda x: 512 - x) if mirror else (lambda x: x)
+        A, B1, B2 = (k(95), 50), (k(70), 262), (k(215), 172)
+        mid = lambda P, Q: (P[0] + .62 * (Q[0] - P[0]), P[1] + .62 * (Q[1] - P[1]))
+        m1, m2 = mid(A, B1), mid(A, B2)
+        tri = f'M{A[0]} {A[1]}L{m1[0]:.0f} {m1[1]:.0f}L{m2[0]:.0f} {m2[1]:.0f}Z'
+        outline = f'M{A[0]} {A[1]}L{B1[0]} {B1[1]}L{B2[0]} {B2[1]}Z'
+        inner = f'M{k(100)} {95}L{k(92)} 215L{k(175)} 168Z'
+        return (path(outline, '#FF8A3D') + f'<path d="{tri}" fill="{tip}"/>' + f'<path d="{inner}" fill="#FFC9A0"/>' + f'<path d="{tri}" fill="{tip}"/>'
+                + f'<path d="{outline}" fill="none" stroke="{INK}" stroke-width="12" stroke-linejoin="round"/>')
+    dark = '#4A2A1A'
+    head = 'M70 262Q60 335 150 402Q256 485 362 402Q452 335 442 262Q380 190 256 190Q132 190 70 262Z'
+    return (ear(False, '#FFFFFF' if b else dark) + ear(True, dark) + path(head, '#FF8A3D')
+            + path('M105 335Q180 290 256 340Q332 290 407 335Q362 430 256 470Q150 430 105 335Z', '#FFF7E6', 0)
+            + path(head, 'none', 12) + ellipse(185, 292, 15, 20, INK, 0) + ellipse(327, 292, 15, 20, INK, 0) + ellipse(256, 410, 30, 22, INK, 0)
+            + path('M256 430V446Q238 462 218 452M256 446Q274 462 294 452', w=8))
+
+def donut(b):  # 39: one patch of sprinkles changes colour
+    pts = ''.join(f'{256 + (150 + 14 * math.sin(8 * math.radians(a))) * math.cos(math.radians(a)):.1f} {256 + (150 + 14 * math.sin(8 * math.radians(a))) * math.sin(math.radians(a)):.1f} ' for a in range(0, 360, 4))
+    icing = 'M' + pts.strip().replace(' ', ',', 0) .replace(',', ' ') + 'Z'
+    icing_d = 'M' + 'L'.join(p.strip() for p in pts.replace('  ', ' ').split(' ') if False) if False else None
+    coords = [f'{256 + (150 + 14 * math.sin(8 * math.radians(a))) * math.cos(math.radians(a)):.1f} {256 + (150 + 14 * math.sin(8 * math.radians(a))) * math.sin(math.radians(a)):.1f}' for a in range(0, 360, 4)]
+    icing_d = 'M' + 'L'.join(coords) + 'Z'
+    hole = lambda r: f'M{256 - r} 256A{r} {r} 0 1 0 {256 + r} 256A{r} {r} 0 1 0 {256 - r} 256Z'
+    cols = ['#FFFFFF', '#FFD23F', '#38B6FF', '#34C759']
+    spr = ''
+    for i in range(18):
+        r = 80 + 60 * math.sqrt((i + .5) / 18)
+        a = i * 137.5
+        x, y = pt(256, 256, r, a)
+        c = cols[i % 4]
+        if b and math.dist((x, y), (335, 170)) < 84:
+            c = '#6C3BE0'
+        x2, y2 = pt(x, y, 15, (i * 57) % 180)
+        x1, y1 = pt(x, y, -15, (i * 57) % 180)
+        spr += stroke(f'M{x1:.0f} {y1:.0f}L{x2:.0f} {y2:.0f}', c, 24)
+    return (f'<path fill-rule="evenodd" d="M256 56A200 200 0 1 0 256 456A200 200 0 1 0 256 56Z{hole(62)}" {s("#E8A85F")}/>'
+            + f'<path fill-rule="evenodd" d="{icing_d}{hole(76)}" {s("#FF8FB1", 10)}/>' + spr)
+
+def koala(b):  # 40: smaller nose
+    k = .62 if b else 1
+    nose = f'<g transform="translate(256 330) scale({k}) translate(-256 -330)">' + ellipse(256, 330, 50, 70, INK, 12) + ellipse(240, 308, 14, 22, '#fff', 0, 20) + '</g>'
+    return (circle(98, 150, 86, '#A9B4C2') + circle(414, 150, 86, '#A9B4C2') + circle(98, 150, 50, '#F3E3E8', 0) + circle(414, 150, 50, '#F3E3E8', 0)
+            + ellipse(256, 292, 172, 160, '#A9B4C2') + circle(188, 250, 17, INK, 0) + circle(324, 250, 17, INK, 0) + circle(194, 244, 6, '#fff', 0) + circle(330, 244, 6, '#fff', 0)
+            + ellipse(256, 395, 80, 52, '#E6ECF3', 0) + nose + path('M256 400V420Q236 440 214 428M256 420Q276 440 298 428', w=8))
+
+def lamp(b):  # 41: shade tilted
+    shade = (path('M180 112H332L406 244H106Z', '#FFD23F') + path('M150 244L190 112M362 244L322 112', w=0) + path('M130 200H382', w=0)
+             + stroke('M200 150H312', '#FFFFFF', 12).replace('stroke="#FFFFFF"', 'stroke="#FFFFFF" stroke-opacity=".55"'))
+    return (ellipse(256, 455, 112, 32, '#6B3E26') + rect(236, 240, 40, 205, '#E8A85F', 8, 10) + circle(256, 250, 22, '#E0802B', 9)
+            + g(shade, 'rotate(17 256 244)' if b else ''))
+
+def cake(b):  # 42: one candle shorter
+    def candle(x, h, c):
+        return (rect(x - 17, 250 - h, 34, h + 6, c, 8, 9) + path(f'M{x} {250 - h - 62}Q{x + 28} {250 - h - 28} {x} {250 - h - 8}Q{x - 28} {250 - h - 28} {x} {250 - h - 62}Z', '#FF9F0A', 8))
+    xs = (150, 217, 295, 362)
+    cs = ('#5AC8FA', '#FF6B8A', '#7EE8C0', '#A77BFF')
+    cand = ''.join(candle(x, 38 if (b and i == 2) else 100, cs[i]) for i, x in enumerate(xs))
+    return g(ellipse(256, 478, 220, 22, '#CBD5E1', 10) + rect(56, 335, 400, 125, '#8B5A2B', 22) + rect(90, 252, 332, 90, '#FF8FB1', 24)
+             + cand + path('M56 372Q88 415 120 372Q152 415 184 372Q216 415 248 372Q280 415 312 372Q344 415 376 372Q408 415 456 372V340H56Z', '#FFF1D0', 9)
+             + path('M90 290Q122 335 154 290Q186 335 218 290Q250 335 282 290Q314 335 346 290Q378 335 422 290V262H90Z', '#FFF1D0', 9), 'translate(0 -4)')
+
+def train(b):  # 43: middle window becomes a diamond
+    win = lambda x: rect(x - 48, 150, 96, 96, '#CDEBFF', 10, 10)
+    mid = path('M256 144L310 198L256 252L202 198Z', '#CDEBFF', 10) if b else win(256)
+    wheel = lambda x: circle(x, 412, 40, '#3A4560') + circle(x, 412, 14, '#CBD5E1', 7)
+    return g(rect(30, 112, 452, 285, '#3D7BFF', 38) + rect(36, 285, 440, 34, '#FFC83D', 0, 0) + win(130) + mid + win(382) + rect(30, 345, 452, 52, '#2E56C9', 20, 12)
+             + wheel(120) + wheel(392) + path('M180 345V400M332 345V400', w=0) + circle(256, 345, 0, INK, 0) + shine('M64 140Q70 124 100 122'), 'translate(0 -22)')
+
+def parrot(b):  # 44: one tail feather a different colour
+    tail = ''
+    for i, ang in enumerate((-26, 0, 26)):
+        c = '#FF4F5E' if (b and i == 2) else '#2D9CFF'
+        x, y = pt(292, 340, 80, 90 + ang)
+        tail += ellipse(round(x), round(y), 30, 80, c, 11, -ang)
+    return g(tail + rect(60, 372, 392, 30, '#8B5A2B', 15) + ellipse(262, 250, 92, 128, '#34C759', 12, 8) + ellipse(272, 280, 58, 86, '#A8F0A0', 0, 8)
+             + ellipse(318, 258, 38, 80, '#1E9E4A', 10, -12) + circle(238, 106, 68, '#34C759')
+             + path('M178 86Q108 80 112 140Q114 164 138 156Q146 128 188 126Z', '#FF9F0A', 10) + circle(222, 92, 21, '#fff', 9) + circle(218, 94, 10, INK, 0)
+             + path('M250 46Q268 12 296 24Q280 40 284 62', w=10, fill='#34C759') + ellipse(184, 148, 17, 11, '#FF9A8A', 0)
+             + ellipse(222, 387, 24, 14, '#FF9F0A', 8) + ellipse(300, 387, 24, 14, '#FF9F0A', 8), 'translate(0 8)')
+
+def headphones(b):  # 45: right cup thicker
+    right = rect(366, 238, 112 if b else 76, 190, '#F5413D', 32)
+    return (tube('M108 300Q108 90 256 90Q404 90 404 300', '#5A6B88', 22, 12) + rect(70, 238, 76, 190, '#F5413D', 32) + right
+            + rect(120, 262, 26, 142, '#FF8FB1', 12, 8) + rect(366, 262, 26, 142, '#FF8FB1', 12, 8) + shine('M88 290Q86 262 102 258'))
+
+ART.update({38: fox, 39: donut, 40: koala, 41: lamp, 42: cake, 43: train, 44: parrot, 45: headphones})
 
 # ---- render ----
 ART.update({1: apple, 10: cupcake, 19: clock, 28: bee, 37: snowman})
