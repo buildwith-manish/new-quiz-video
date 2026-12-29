@@ -217,6 +217,86 @@ def bicycle(b):  # 18: no seat
 
 ART.update({11: dog, 12: robot, 13: butterfly, 14: pizza, 15: rocket, 16: frog, 17: crown, 18: bicycle})
 
+# ---------------------------------------------------------------- LEVEL 3 (20-27)
+def stroke(d, color, w):
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+
+def panda(b):  # 20: left eye winks
+    def eye(x, wink=False):
+        if wink:
+            return stroke(f'M{x - 32} 262Q{x} 226 {x + 32} 262', '#FFFFFF', 13)
+        return circle(x, 252, 30, '#FFFFFF', 0) + circle(x + 2, 256, 15, INK, 0) + circle(x + 8, 249, 5, '#fff', 0)
+    return (circle(120, 120, 60, '#34416A') + circle(392, 120, 60, '#34416A') + circle(256, 268, 172, '#FFFFFF')
+            + ellipse(178, 262, 52, 66, INK, 0, 20) + ellipse(334, 262, 52, 66, INK, 0, -20) + eye(176, b) + eye(336)
+            + ellipse(256, 328, 36, 25, INK, 0) + ellipse(246, 321, 10, 5, '#fff', 0) + path('M256 350V368Q238 392 212 378M256 368Q274 392 300 378', w=10)
+            + ellipse(120, 340, 22, 14, '#FF9A8A', 0) + ellipse(392, 340, 22, 14, '#FF9A8A', 0))
+
+def star_d(b):
+    cx, cy, R, r = 256, 275, 225, 108
+    pts = [pt(cx, cy, R if i % 2 == 0 else r, -90 + 36 * i) for i in range(10)]
+    d = ''
+    for i, (x, y) in enumerate(pts):
+        if i == 0 and b:  # top point: replace the sharp tip by a round cap
+            (ax, ay), (bx, by) = pts[9], pts[1]
+            k = 150 / math.dist((x, y), (ax, ay))
+            p1 = (x + (ax - x) * k, y + (ay - y) * k)
+            p2 = (x + (bx - x) * k, y + (by - y) * k)
+            d += f'M{p1[0]:.1f} {p1[1]:.1f}A78 78 0 0 1 {p2[0]:.1f} {p2[1]:.1f}'
+        else:
+            d += ('M' if i == 0 else 'L') + f'{x:.1f} {y:.1f}'
+    return d + 'Z'
+
+def star(b):  # 21: one point rounded
+    return path(star_d(b), '#FFD23F', 13) + circle(215, 292, 14, INK, 0) + circle(297, 292, 14, INK, 0) + path('M226 328Q256 356 286 328', w=11) + shine('M170 250L205 200').replace('18', '12')
+
+def owl(b):  # 22: different beak
+    beak = (path('M226 240Q256 232 286 240Q282 288 256 338Q230 288 226 240Z', '#FF9F0A', 10) if b
+            else path('M233 248H279L256 300Z', '#FF9F0A', 10))
+    eye = lambda x: circle(x, 205, 70, '#FFD23F', 10) + circle(x, 205, 52, '#FFFFFF', 0) + circle(x, 208, 25, INK, 0) + circle(x + 9, 199, 8, '#fff', 0)
+    return (path('M108 150L88 38L196 100Z', '#A9744F') + path('M404 150L424 38L316 100Z', '#A9744F') + ellipse(256, 285, 172, 190, '#A9744F')
+            + ellipse(92, 310, 48, 112, '#8A5A3B', 10, 10) + ellipse(420, 310, 48, 112, '#8A5A3B', 10, -10) + ellipse(256, 370, 112, 100, '#F1D9B5', 0)
+            + ''.join(path(f'M{x - 17} {y}Q{x} {y + 20} {x + 17} {y}', w=7).replace(INK, '#C9A57A') for x, y in ((212, 350), (300, 350), (256, 395), (212, 420), (300, 420)))
+            + eye(186) + eye(326) + beak + ellipse(205, 486, 40, 15, '#FF9F0A', 9) + ellipse(307, 486, 40, 15, '#FF9F0A', 9))
+
+def cookie(b):  # 23: one extra chip
+    chips = [(165, 170, 15), (315, 140, 40), (385, 255, 75), (320, 360, 10), (190, 380, 60), (120, 285, 30), (250, 255, 100)]
+    if b:
+        chips.append((232, 130, 5))
+    return (circle(256, 256, 205, '#E8A85F') + shine('M110 190Q140 120 200 95')
+            + ''.join(rect(x - 30, y - 24, 60, 48, '#6B3E26', 14, 9).replace('/>', f' transform="rotate({a} {x} {y})"/>') for x, y, a in chips))
+
+def teapot(b):  # 24: shorter spout
+    spout = 'M330 335Q395 330 418 258' if b else 'M330 335Q420 335 458 168'
+    handle = 'M92 270Q22 270 30 345Q38 405 105 395'
+    return (tube(spout, '#2EC4B6', 32, 12) + tube(handle, '#2EC4B6', 18, 11) + ellipse(225, 438, 105, 24, '#1E8F85')
+            + ellipse(225, 325, 152, 118, '#2EC4B6') + path('M92 325Q225 385 358 325', w=9).replace(INK, '#FFFFFF').replace('stroke-width="9"', 'stroke-width="9" stroke-opacity=".7"')
+            + path('M150 215Q225 120 300 215Z', '#FFC83D') + circle(225, 138, 24, '#FFC83D', 10)
+            + circle(160, 285, 12, '#fff', 0) + circle(225, 270, 12, '#fff', 0) + circle(290, 285, 12, '#fff', 0) + shine('M105 300Q112 260 150 245'))
+
+def penguin(b):  # 25: different feet
+    foot_a = ellipse(196, 462, 42, 20, '#FF9F0A', 9)
+    foot_b = path('M236 438L112 466Q124 496 160 488Q178 502 206 490Q230 498 246 470Z', '#FF9F0A', 9)
+    feet = (foot_b + flip(foot_b)) if b else (foot_a + flip(foot_a))
+    return (feet + ellipse(110, 290, 30, 92, '#4A5C85', 12, 14) + ellipse(402, 290, 30, 92, '#4A5C85', 12, -14) + ellipse(256, 262, 146, 190, '#4A5C85')
+            + ellipse(256, 305, 98, 128, '#F4F7FB', 0) + circle(212, 178, 26, '#fff', 9) + circle(300, 178, 26, '#fff', 9) + circle(216, 182, 12, INK, 0) + circle(296, 182, 12, INK, 0)
+            + path('M226 212H286L256 258Z', '#FF9F0A', 9) + ellipse(170, 222, 18, 11, '#FF9A8A', 0) + ellipse(342, 222, 18, 11, '#FF9A8A', 0))
+
+def key(b):  # 26: one extra tooth
+    teeth = [280, 350, 420] if b else [350, 420]
+    ring = ('<path fill-rule="evenodd" d="M130 175A85 85 0 1 0 130 345A85 85 0 1 0 130 175ZM130 228A32 32 0 1 1 130 292A32 32 0 1 1 130 228Z" {S}/>')
+    els = [ring, '<rect x="200" y="236" width="272" height="48" rx="8" {S}/>'] + [f'<rect x="{x}" y="270" width="44" height="66" rx="6" {{S}}/>' for x in teeth]
+    return g(union(els, '#FFC83D') + shine('M70 230Q80 200 110 190') + stroke('M222 252H330', '#FFFFFF', 9).replace('stroke="#FFFFFF"', 'stroke="#FFFFFF" stroke-opacity=".6"'), 'rotate(-35 256 256) translate(10 0)')
+
+def cactus(b):  # 27: right arm lower
+    arm_r = 'M256 380H362V295' if b else 'M256 300H362V215'
+    parts = [('M256 150V420', 100), ('M256 300H150V215', 52), (arm_r, 52)]
+    ink = ''.join(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{w + 24}" stroke-linecap="round" stroke-linejoin="round"/>' for d, w in parts)
+    col = ''.join(f'<path d="{d}" fill="none" stroke="#34A853" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>' for d, w in parts)
+    return (ink + col + stroke('M232 165V400M280 165V400', '#2E8B47', 6) + circle(256, 108, 24, '#FF8FB1', 10)
+            + path('M142 410H370L348 495H164Z', '#D9541E') + rect(130, 392, 252, 40, '#E8703A', 12))
+
+ART.update({20: panda, 21: star, 22: owl, 23: cookie, 24: teapot, 25: penguin, 26: key, 27: cactus})
+
 # ---- render ----
 ART.update({1: apple, 10: cupcake, 19: clock, 28: bee, 37: snowman})
 for n, draw in sorted(ART.items()):
