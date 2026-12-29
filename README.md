@@ -7,3 +7,9 @@
 - Voiceover: add `public/voiceover-dontsay/<id>.mp3` and its length in `episodes/dontsay.voice.json`. Until then timing is estimated and there is no voice.
 - Music: the two tracks in `public/music/` come from the Christmas video. Replace them (same file names, update the lengths in `src/dontsay/Music.tsx`).
 - Render and upload: GitHub Actions. Upload needs the YouTube secrets added to the new repo.
+
+## Don’t Get Tricked! (branch dont-get-tricked)
+
+- Compositions `Tricked` and `TrickedThumb`; data in `episodes/tricked.json`.
+- Final 4K: Actions render workflow with composition `Tricked`, preset `final-4k`, or `npm run render:tricked-4k`.
+- Music placeholder: add a new track under `public/tricked/` and set `MUSIC` in `src/tricked/Episode.tsx`. No voiceover.
