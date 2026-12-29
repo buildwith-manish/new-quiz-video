@@ -95,7 +95,7 @@ const QuestionScene: React.FC<{s: Ask; t: number}> = ({s, t}) => {
 };
 
 /** Intro: a practice round first (ask, count, trick), then the title and the stakes. Seconds. */
-const HOOK = {reveal: 3.4, title: 5.6};
+const HOOK = {reveal: 4.6, title: 6.8};
 
 const Hook: React.FC<{t: number}> = ({t}) => {
   const since = t - HOOK.reveal;
@@ -108,7 +108,7 @@ const Hook: React.FC<{t: number}> = ({t}) => {
         <Box x={90} y={140} w={1100} h={140} style={{fontSize: 82, fontWeight: 800, ...enterStyle(t, 0.2, 30)}}>Name a color.</Box>
         <Hidden t={t} since={since} text="Blue" {...CARD} size={128} delay={0.1} />
         {since < 0 ? (
-          t > 0.4 && (
+          t > HOOK.reveal - 3 && (
             <Box key={left} x={540} y={595} w={200} h={90} style={{fontSize: 80, fontWeight: 800, color: CYAN, transform: `scale(${1.5 - 0.5 * pop(t, Math.max(0.4, HOOK.reveal - left), 0.35, 0.3)})`}}>{Math.min(3, left)}</Box>
           )
         ) : (

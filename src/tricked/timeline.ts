@@ -2,7 +2,7 @@
 import raw from '../../episodes/tricked.json';
 
 export const FPS = 60;
-export type Question = {n: number; prompt: string; answers: string[]; why: string; banned?: string[]; rule?: string; title?: string; score?: 'same' | 'different'};
+export type Question = {n: number; prompt: string; ask: string; answers: string[]; why: string; banned?: string[]; rule?: string; title?: string; score?: 'same' | 'different'};
 export const episode = raw as {
   title: string;
   levels: {name: string; timerSec: number; rounds: Question[]}[];
@@ -19,11 +19,8 @@ export type Scene = {from: number; frames: number} & (
 );
 
 const REVEAL_SEC = 3.2;
-/** Reading time before the timer starts (seconds). No voiceover yet, so it follows the word count. */
-export const readSec = (q: Question): number => {
-  const text = [q.prompt, q.rule ?? '', ...(q.banned ?? [])].join(' ').trim();
-  return Math.round(Math.max(1.4, text.split(/\s+/).length / 3.5 + 0.4) * 10) / 10;
-};
+/** Time to speak the question (about 2.4 words a second, plus a breath). The timer starts after it. */
+export const readSec = (q: Question): number => Math.round((q.ask.split(/\s+/).length / 2.4 + 0.8) * 10) / 10;
 
 const build = (): Scene[] => {
   const out: Scene[] = [];
@@ -37,7 +34,7 @@ const build = (): Scene[] => {
     const timerAt = readSec(q);
     push({kind: 'question', level, q, bonus, timerSec, timerAt, revealAt: timerAt + timerSec}, timerAt + timerSec + REVEAL_SEC);
   };
-  push({kind: 'hook'}, 10);
+  push({kind: 'hook'}, 11.2);
   episode.levels.forEach((l, i) => {
     push({kind: 'level', level: i}, 3);
     l.rounds.forEach((q) => ask(q, i, l.timerSec, false));
