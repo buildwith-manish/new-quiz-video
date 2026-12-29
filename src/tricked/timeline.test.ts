@@ -9,7 +9,7 @@ describe('Don’t Get Tricked', () => {
     expect(episode.bonus).toHaveLength(5);
   });
   it('uses the agreed timers', () => {
-    expect(episode.levels.map((l) => l.timerSec)).toEqual([6, 6, 8, 6, 8]);
+    expect(episode.levels.map((l) => l.timerSec)).toEqual([6, 6, 6, 6, 6]);
     expect(episode.bonusTimerSec).toBe(8);
   });
   it('has no banned word among the hidden answers', () => {

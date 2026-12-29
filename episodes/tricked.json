@@ -191,7 +191,7 @@
   },
   {
    "name": "Filters",
-   "timerSec": 8,
+   "timerSec": 6,
    "rounds": [
     {
      "n": 19,
@@ -356,7 +356,7 @@
   },
   {
    "name": "Final Boss",
-   "timerSec": 8,
+   "timerSec": 6,
    "rounds": [
     {
      "n": 37,
