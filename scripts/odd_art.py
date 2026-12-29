@@ -27,14 +27,14 @@ def clock(b):  # level 3: hand position
     return (circle(135, 105, 55, '#FFC83D') + circle(377, 105, 55, '#FFC83D') + path('M140 425L105 475M372 425L407 475', w=22)
             + circle(256, 270, 185, '#FF6B57') + circle(256, 270, 148, '#FFF7E6') + ticks + path('M256 270V170', w=18) + path(hand, w=18) + circle(256, 270, 15, INK))
 
-def snowman(b):  # level 4: one button fewer
+def snowman(b):  # level 5 (37): one button fewer
     buttons = (310, 362) if b else (310, 362, 414)
     return (circle(256, 365, 120, '#EAF4FF') + circle(256, 185, 92, '#EAF4FF') + path('M138 320L55 255M374 320L457 255', w=14)
             + path('M180 115H332V98H308V35H204V98H180Z', '#2E3A59') + circle(222, 170, 12, INK) + circle(290, 170, 12, INK)
             + path('M256 195L345 215L256 228Z', '#FF9F0A') + path('M175 250Q256 290 337 250L345 280Q256 325 167 280Z', '#F5413D')
             + ''.join(circle(256, y, 23, INK) for y in buttons))
 
-def bee(b):  # level 5: one stripe fewer
+def bee(b):  # level 4 (28): one stripe fewer
     xs = (200, 290) if b else (175, 245, 315)
     stripes = ''.join(f'<rect x="{x}" y="150" width="34" height="260" fill="{INK}"/>' for x in xs)
     body = '<ellipse cx="265" cy="295" rx="170" ry="120"'
@@ -43,7 +43,7 @@ def bee(b):  # level 5: one stripe fewer
             + path('M250 180C150 30 330 0 300 180Z', '#CDEBFF') + path('M300 185C320 40 470 80 345 200Z', '#CDEBFF')
             + circle(135, 270, 17, INK, 0) + path('M118 330Q145 350 172 332') + path('M150 190Q120 110 75 105') + circle(75, 105, 14, INK))
 
-for n, draw in {1: apple, 10: cupcake, 19: clock, 28: snowman, 37: bee}.items():
+for n, draw in {1: apple, 10: cupcake, 19: clock, 28: bee, 37: snowman}.items():
     for v in 'ab':
         svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">{draw(v == "b")}</svg>'
         cairosvg.svg2png(bytestring=svg.encode(), write_to=f'public/odd/{n:02d}{v}.png')
