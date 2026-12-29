@@ -1,0 +1,506 @@
+{
+ "title": "Don’t Get Tricked!",
+ "levels": [
+  {
+   "name": "Warm-Up",
+   "timerSec": 6,
+   "rounds": [
+    {
+     "n": 1,
+     "prompt": "Something in a fridge",
+     "correct": "Yogurt",
+     "trap": "Fridge magnet",
+     "why": "A magnet sits on the outside.",
+     "side": "B"
+    },
+    {
+     "n": 2,
+     "prompt": "Camping item",
+     "correct": "Tent",
+     "trap": "Bathtub",
+     "why": "Nobody packs a bathtub to camp.",
+     "side": "A"
+    },
+    {
+     "n": 3,
+     "prompt": "Something you put on toast",
+     "correct": "Butter",
+     "trap": "Butterfly",
+     "why": "Butterflies are for gardens, not toast.",
+     "side": "B"
+    },
+    {
+     "n": 4,
+     "prompt": "Which is a reptile?",
+     "correct": "Turtle",
+     "trap": "Frog",
+     "why": "A frog is an amphibian.",
+     "side": "A"
+    },
+    {
+     "n": 5,
+     "prompt": "Which is a true nut?",
+     "correct": "Hazelnut",
+     "trap": "Peanut",
+     "why": "A peanut is a legume.",
+     "side": "A"
+    },
+    {
+     "n": 6,
+     "prompt": "Which is a hobby?",
+     "correct": "Painting",
+     "trap": "Sleeping",
+     "why": "Sleeping is rest, not a hobby.",
+     "side": "B"
+    },
+    {
+     "n": 7,
+     "prompt": "Type of shoe",
+     "correct": "Sneakers",
+     "trap": "Horseshoe",
+     "why": "A horseshoe is for horses.",
+     "side": "A"
+    },
+    {
+     "n": 8,
+     "prompt": "Something in a park",
+     "correct": "Bench",
+     "trap": "Parking meter",
+     "why": "Parking meters belong on the street.",
+     "side": "B"
+    },
+    {
+     "n": 9,
+     "prompt": "Type of weather",
+     "correct": "Rain",
+     "trap": "Rainbow",
+     "why": "A rainbow is light, not weather.",
+     "side": "A"
+    }
+   ]
+  },
+  {
+   "name": "Banned List",
+   "timerSec": 6,
+   "rounds": [
+    {
+     "n": 10,
+     "prompt": "Something you wear on your face",
+     "correct": "Nose ring",
+     "trap": "Mask",
+     "why": "“Mask” is on the banned list.",
+     "side": "A",
+     "banned": [
+      "glasses",
+      "mask"
+     ]
+    },
+    {
+     "n": 11,
+     "prompt": "Birthday party item",
+     "correct": "Balloon",
+     "trap": "Candles",
+     "why": "“Candles” is on the banned list.",
+     "side": "B",
+     "banned": [
+      "cake",
+      "candles"
+     ]
+    },
+    {
+     "n": 12,
+     "prompt": "Sea creature with a shell",
+     "correct": "Crab",
+     "trap": "Lobster",
+     "why": "“Lobster” is on the banned list.",
+     "side": "A",
+     "banned": [
+      "lobster",
+      "snail"
+     ]
+    },
+    {
+     "n": 13,
+     "prompt": "Kitchen appliance",
+     "correct": "Blender",
+     "trap": "Microwave",
+     "why": "“Microwave” is on the banned list.",
+     "side": "B",
+     "banned": [
+      "microwave",
+      "fridge"
+     ]
+    },
+    {
+     "n": 14,
+     "prompt": "Weekend hangout",
+     "correct": "Mall",
+     "trap": "Park",
+     "why": "“Park” is on the banned list.",
+     "side": "B",
+     "banned": [
+      "park"
+     ]
+    },
+    {
+     "n": 15,
+     "prompt": "Pasta shape",
+     "correct": "Penne",
+     "trap": "Spaghetti",
+     "why": "“Spaghetti” is on the banned list.",
+     "side": "B",
+     "banned": [
+      "spaghetti"
+     ]
+    },
+    {
+     "n": 16,
+     "prompt": "Gym equipment",
+     "correct": "Treadmill",
+     "trap": "Dumbbells",
+     "why": "“Dumbbells” is on the banned list.",
+     "side": "A",
+     "banned": [
+      "dumbbells"
+     ]
+    },
+    {
+     "n": 17,
+     "prompt": "Something in a garage",
+     "correct": "Ladder",
+     "trap": "Car",
+     "why": "“Car” is on the banned list.",
+     "side": "B",
+     "banned": [
+      "car"
+     ]
+    },
+    {
+     "n": 18,
+     "prompt": "Juice flavor",
+     "correct": "Pineapple",
+     "trap": "Orange",
+     "why": "“Orange” is on the banned list.",
+     "side": "B",
+     "banned": [
+      "orange",
+      "apple"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Filters",
+   "timerSec": 8,
+   "rounds": [
+    {
+     "n": 19,
+     "prompt": "Something yellow",
+     "correct": "Rubber duck",
+     "trap": "Banana",
+     "why": "A banana is food.",
+     "side": "A",
+     "rule": "Not food"
+    },
+    {
+     "n": 20,
+     "prompt": "Something soft",
+     "correct": "Pillow",
+     "trap": "Puppy",
+     "why": "A puppy is an animal.",
+     "side": "B",
+     "rule": "Not an animal"
+    },
+    {
+     "n": 21,
+     "prompt": "European capital",
+     "correct": "Rome",
+     "trap": "Paris",
+     "why": "Paris was ruled out.",
+     "side": "B",
+     "rule": "Not Paris or London"
+    },
+    {
+     "n": 22,
+     "prompt": "Striped animal",
+     "correct": "Zebra",
+     "trap": "Tiger",
+     "why": "Tiger was ruled out.",
+     "side": "A",
+     "rule": "Not a tiger"
+    },
+    {
+     "n": 23,
+     "prompt": "Something that flies",
+     "correct": "Kite",
+     "trap": "Bee",
+     "why": "A bee is alive.",
+     "side": "B",
+     "rule": "Not alive"
+    },
+    {
+     "n": 24,
+     "prompt": "Type of cheese",
+     "correct": "Cheddar",
+     "trap": "Mozzarella",
+     "why": "Mozzarella was ruled out.",
+     "side": "A",
+     "rule": "Not mozzarella"
+    },
+    {
+     "n": 25,
+     "prompt": "Something you read",
+     "correct": "Magazine",
+     "trap": "Novel",
+     "why": "A novel is a book.",
+     "side": "B",
+     "rule": "Not a book"
+    },
+    {
+     "n": 26,
+     "prompt": "Something that rings",
+     "correct": "Doorbell",
+     "trap": "Smartphone",
+     "why": "A smartphone is still a phone.",
+     "side": "A",
+     "rule": "Not a phone"
+    },
+    {
+     "n": 27,
+     "prompt": "Baby animal",
+     "correct": "Kitten",
+     "trap": "Puppy",
+     "why": "Puppy was ruled out.",
+     "side": "A",
+     "rule": "Not a puppy"
+    }
+   ]
+  },
+  {
+   "name": "Speed Run",
+   "timerSec": 6,
+   "rounds": [
+    {
+     "n": 28,
+     "prompt": "Which is a vowel?",
+     "correct": "E",
+     "trap": "B",
+     "why": "B is a consonant.",
+     "side": "A"
+    },
+    {
+     "n": 29,
+     "prompt": "Which is a US coin?",
+     "correct": "Dime",
+     "trap": "Pound",
+     "why": "The pound is British money.",
+     "side": "A"
+    },
+    {
+     "n": 30,
+     "prompt": "Which is a time of day?",
+     "correct": "Sunset",
+     "trap": "Summer",
+     "why": "Summer is a season.",
+     "side": "B"
+    },
+    {
+     "n": 31,
+     "prompt": "Which is a math symbol?",
+     "correct": "Plus",
+     "trap": "Ampersand",
+     "why": "An ampersand just means “and”.",
+     "side": "A"
+    },
+    {
+     "n": 32,
+     "prompt": "Which is a tree?",
+     "correct": "Oak",
+     "trap": "Bamboo",
+     "why": "Bamboo is a grass.",
+     "side": "A"
+    },
+    {
+     "n": 33,
+     "prompt": "Which is an herb?",
+     "correct": "Basil",
+     "trap": "Cinnamon",
+     "why": "Cinnamon is a spice made from bark.",
+     "side": "A"
+    },
+    {
+     "n": 34,
+     "prompt": "Which is a utensil?",
+     "correct": "Fork",
+     "trap": "Plate",
+     "why": "A plate is dishware.",
+     "side": "B"
+    },
+    {
+     "n": 35,
+     "prompt": "Which is an Olympic medal?",
+     "correct": "Gold",
+     "trap": "Platinum",
+     "why": "There is no platinum medal.",
+     "side": "A"
+    },
+    {
+     "n": 36,
+     "prompt": "Which is a traffic light color?",
+     "correct": "Green",
+     "trap": "Blue",
+     "why": "Traffic lights skip blue.",
+     "side": "B"
+    }
+   ]
+  },
+  {
+   "name": "Final Boss",
+   "timerSec": 8,
+   "rounds": [
+    {
+     "n": 37,
+     "prompt": "Which one is a mammal?",
+     "correct": "Bat",
+     "trap": "Penguin",
+     "why": "A penguin is a bird.",
+     "side": "A"
+    },
+    {
+     "n": 38,
+     "prompt": "Capital of Australia?",
+     "correct": "Canberra",
+     "trap": "Sydney",
+     "why": "Sydney is biggest, not the capital.",
+     "side": "A"
+    },
+    {
+     "n": 39,
+     "prompt": "Closest planet to the Sun?",
+     "correct": "Mercury",
+     "trap": "Venus",
+     "why": "Venus is second from the Sun.",
+     "side": "B"
+    },
+    {
+     "n": 40,
+     "prompt": "Which planet is hottest?",
+     "correct": "Venus",
+     "trap": "Mercury",
+     "why": "Venus’s thick air traps the heat.",
+     "side": "A"
+    },
+    {
+     "n": 41,
+     "prompt": "Which one is a fish?",
+     "correct": "Seahorse",
+     "trap": "Dolphin",
+     "why": "A dolphin is a mammal.",
+     "side": "B"
+    },
+    {
+     "n": 42,
+     "prompt": "Which is botanically a fruit?",
+     "correct": "Tomato",
+     "trap": "Rhubarb",
+     "why": "Rhubarb is a leaf stalk.",
+     "side": "A"
+    },
+    {
+     "n": 43,
+     "prompt": "Hearts in an octopus?",
+     "correct": "3",
+     "trap": "8",
+     "why": "Eight is the number of arms.",
+     "side": "A"
+    },
+    {
+     "n": 44,
+     "prompt": "Months with at least 28 days?",
+     "correct": "All 12",
+     "trap": "Only 1",
+     "why": "Every month has 28 or more.",
+     "side": "B"
+    },
+    {
+     "n": 45,
+     "prompt": "Which is larger?",
+     "correct": "Africa",
+     "trap": "Greenland",
+     "why": "Africa is about 14 times bigger.",
+     "side": "B"
+    }
+   ]
+  }
+ ],
+ "bonusTimerSec": 8,
+ "bonus": [
+  {
+   "n": 1,
+   "prompt": "All but 9 of 17 sheep run away. How many are left?",
+   "correct": "9",
+   "trap": "8",
+   "why": "“All but 9” means 9 stayed.",
+   "side": "A"
+  },
+  {
+   "n": 2,
+   "prompt": "You pass the runner in 2nd place. Where are you now?",
+   "correct": "2nd",
+   "trap": "1st",
+   "why": "You took 2nd; the leader is still ahead.",
+   "side": "B"
+  },
+  {
+   "n": 3,
+   "prompt": "Which is heavier: a kilo of feathers or a kilo of bricks?",
+   "correct": "Same weight",
+   "trap": "The bricks",
+   "why": "A kilo is a kilo.",
+   "side": "B"
+  },
+  {
+   "n": 4,
+   "prompt": "Divide 30 by a half, then add 10.",
+   "correct": "70",
+   "trap": "25",
+   "why": "30 divided by a half is 60.",
+   "side": "B"
+  },
+  {
+   "n": 5,
+   "prompt": "What do adult cows drink?",
+   "correct": "Water",
+   "trap": "Milk",
+   "why": "Cows make milk, but they drink water.",
+   "side": "B"
+  }
+ ],
+ "ranks": [
+  [
+   0,
+   24,
+   "Easy Target"
+  ],
+  [
+   25,
+   34,
+   "Second Guesser"
+  ],
+  [
+   35,
+   42,
+   "Sharp Eye"
+  ],
+  [
+   43,
+   47,
+   "Trap Dodger"
+  ],
+  [
+   48,
+   50,
+   "Untrickable"
+  ]
+ ]
+}
