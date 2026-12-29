@@ -10,6 +10,7 @@
 
 ## Don’t Get Tricked! (branch dont-get-tricked)
 
+- One hidden answer per round; the viewer scores by not saying it.
 - Compositions `Tricked` and `TrickedThumb`; data in `episodes/tricked.json`.
 - Final 4K: Actions render workflow with composition `Tricked`, preset `final-4k`, or `npm run render:tricked-4k`.
 - Music placeholder: add a new track under `public/tricked/` and set `MUSIC` in `src/tricked/Episode.tsx`. No voiceover.

@@ -12,16 +12,14 @@ describe('Don’t Get Tricked', () => {
     expect(episode.levels.map((l) => l.timerSec)).toEqual([6, 6, 8, 6, 8]);
     expect(episode.bonusTimerSec).toBe(8);
   });
-  it('mixes the correct side evenly, never 4 in a row', () => {
-    const order = scenes.flatMap((s) => (s.kind === 'question' ? [s.q.side] : [])).join('');
-    expect(all.filter((q) => q.side === 'A')).toHaveLength(25);
-    expect(order).not.toMatch(/AAAA|BBBB/);
-  });
-  it('never marks a banned word as correct', () => {
+  it('has no banned word among the hidden answers', () => {
     for (const q of all.filter((x) => x.banned)) {
-      expect(q.banned).toContain(q.trap.toLowerCase());
-      expect(q.banned).not.toContain(q.correct.toLowerCase());
+      for (const a of q.answers) expect(q.banned).not.toContain(a.toLowerCase());
     }
+  });
+  it('gives every round an answer, a reason, and every bonus a scoring rule', () => {
+    expect(all.every((q) => q.answers.length > 0 && q.why)).toBe(true);
+    expect(episode.bonus.every((b) => b.score && b.title)).toBe(true);
   });
   it('ranks cover 0 to 50 without gaps', () => {
     expect(episode.ranks).toHaveLength(5);

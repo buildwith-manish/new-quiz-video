@@ -2,7 +2,7 @@
 import raw from '../../episodes/tricked.json';
 
 export const FPS = 60;
-export type Question = {n: number; prompt: string; correct: string; trap: string; why: string; side: 'A' | 'B'; banned?: string[]; rule?: string};
+export type Question = {n: number; prompt: string; answers: string[]; why: string; banned?: string[]; rule?: string; title?: string; score?: 'same' | 'different'};
 export const episode = raw as {
   title: string;
   levels: {name: string; timerSec: number; rounds: Question[]}[];

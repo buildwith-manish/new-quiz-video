@@ -7,75 +7,75 @@
    "rounds": [
     {
      "n": 1,
-     "prompt": "Something in a fridge",
-     "correct": "Yogurt",
-     "trap": "Fridge magnet",
-     "why": "A magnet sits on the outside.",
-     "side": "B"
+     "prompt": "Name something in a fridge.",
+     "answers": [
+      "Yogurt"
+     ],
+     "why": "The snack everyone reaches for."
     },
     {
      "n": 2,
-     "prompt": "Camping item",
-     "correct": "Tent",
-     "trap": "Bathtub",
-     "why": "Nobody packs a bathtub to camp.",
-     "side": "A"
+     "prompt": "Name a camping item.",
+     "answers": [
+      "Tent"
+     ],
+     "why": "First thing on the packing list."
     },
     {
      "n": 3,
-     "prompt": "Something you put on toast",
-     "correct": "Butter",
-     "trap": "Butterfly",
-     "why": "Butterflies are for gardens, not toast.",
-     "side": "B"
+     "prompt": "Name something you put on toast.",
+     "answers": [
+      "Butter"
+     ],
+     "why": "The classic spread."
     },
     {
      "n": 4,
-     "prompt": "Which is a reptile?",
-     "correct": "Turtle",
-     "trap": "Frog",
-     "why": "A frog is an amphibian.",
-     "side": "A"
+     "prompt": "Name a reptile.",
+     "answers": [
+      "Turtle"
+     ],
+     "why": "Slow, but it got you."
     },
     {
      "n": 5,
-     "prompt": "Which is a true nut?",
-     "correct": "Hazelnut",
-     "trap": "Peanut",
-     "why": "A peanut is a legume.",
-     "side": "A"
+     "prompt": "Name a nut.",
+     "answers": [
+      "Cashew"
+     ],
+     "why": "The creamy favourite."
     },
     {
      "n": 6,
-     "prompt": "Which is a hobby?",
-     "correct": "Painting",
-     "trap": "Sleeping",
-     "why": "Sleeping is rest, not a hobby.",
-     "side": "B"
+     "prompt": "Name a hobby.",
+     "answers": [
+      "Painting"
+     ],
+     "why": "A very popular pick."
     },
     {
      "n": 7,
-     "prompt": "Type of shoe",
-     "correct": "Sneakers",
-     "trap": "Horseshoe",
-     "why": "A horseshoe is for horses.",
-     "side": "A"
+     "prompt": "Name a type of shoe.",
+     "answers": [
+      "Sneakers"
+     ],
+     "why": "What most feet are wearing."
     },
     {
      "n": 8,
-     "prompt": "Something in a park",
-     "correct": "Bench",
-     "trap": "Parking meter",
-     "why": "Parking meters belong on the street.",
-     "side": "B"
+     "prompt": "Name something in a park.",
+     "answers": [
+      "Bench"
+     ],
+     "why": "Every park has one."
     },
     {
      "n": 9,
-     "prompt": "Type of weather",
-     "correct": "Rain",
-     "trap": "Rainbow",
-     "why": "A rainbow is light, not weather.",
-     "side": "A"
+     "prompt": "Name a type of weather.",
+     "answers": [
+      "Rain"
+     ],
+     "why": "The first one many people think of."
     }
    ]
   },
@@ -85,11 +85,11 @@
    "rounds": [
     {
      "n": 10,
-     "prompt": "Something you wear on your face",
-     "correct": "Nose ring",
-     "trap": "Mask",
-     "why": "“Mask” is on the banned list.",
-     "side": "A",
+     "prompt": "Name something you wear on your face.",
+     "answers": [
+      "Sunglasses"
+     ],
+     "why": "No “glasses” allowed, so I added sun.",
      "banned": [
       "glasses",
       "mask"
@@ -97,11 +97,11 @@
     },
     {
      "n": 11,
-     "prompt": "Birthday party item",
-     "correct": "Balloon",
-     "trap": "Candles",
-     "why": "“Candles” is on the banned list.",
-     "side": "B",
+     "prompt": "Name a birthday party item.",
+     "answers": [
+      "Balloon"
+     ],
+     "why": "Cake is out, so up it goes.",
      "banned": [
       "cake",
       "candles"
@@ -109,11 +109,11 @@
     },
     {
      "n": 12,
-     "prompt": "Sea creature with a shell",
-     "correct": "Crab",
-     "trap": "Lobster",
-     "why": "“Lobster” is on the banned list.",
-     "side": "A",
+     "prompt": "Name a sea creature with a shell.",
+     "answers": [
+      "Crab"
+     ],
+     "why": "Next in line after lobster.",
      "banned": [
       "lobster",
       "snail"
@@ -121,11 +121,11 @@
     },
     {
      "n": 13,
-     "prompt": "Kitchen appliance",
-     "correct": "Blender",
-     "trap": "Microwave",
-     "why": "“Microwave” is on the banned list.",
-     "side": "B",
+     "prompt": "Name a kitchen appliance.",
+     "answers": [
+      "Blender"
+     ],
+     "why": "The loud one on the counter.",
      "banned": [
       "microwave",
       "fridge"
@@ -133,55 +133,55 @@
     },
     {
      "n": 14,
-     "prompt": "Weekend hangout",
-     "correct": "Mall",
-     "trap": "Park",
-     "why": "“Park” is on the banned list.",
-     "side": "B",
+     "prompt": "Name a weekend hangout.",
+     "answers": [
+      "Mall"
+     ],
+     "why": "Park is out, so head indoors.",
      "banned": [
       "park"
      ]
     },
     {
      "n": 15,
-     "prompt": "Pasta shape",
-     "correct": "Penne",
-     "trap": "Spaghetti",
-     "why": "“Spaghetti” is on the banned list.",
-     "side": "B",
+     "prompt": "Name a pasta shape.",
+     "answers": [
+      "Penne"
+     ],
+     "why": "The go-to after spaghetti.",
      "banned": [
       "spaghetti"
      ]
     },
     {
      "n": 16,
-     "prompt": "Gym equipment",
-     "correct": "Treadmill",
-     "trap": "Dumbbells",
-     "why": "“Dumbbells” is on the banned list.",
-     "side": "A",
+     "prompt": "Name a piece of gym equipment.",
+     "answers": [
+      "Treadmill"
+     ],
+     "why": "The one with the queue.",
      "banned": [
       "dumbbells"
      ]
     },
     {
      "n": 17,
-     "prompt": "Something in a garage",
-     "correct": "Ladder",
-     "trap": "Car",
-     "why": "“Car” is on the banned list.",
-     "side": "B",
+     "prompt": "Name something in a garage.",
+     "answers": [
+      "Ladder"
+     ],
+     "why": "Car is out, so look at the wall.",
      "banned": [
       "car"
      ]
     },
     {
      "n": 18,
-     "prompt": "Juice flavor",
-     "correct": "Pineapple",
-     "trap": "Orange",
-     "why": "“Orange” is on the banned list.",
-     "side": "B",
+     "prompt": "Name a juice flavor.",
+     "answers": [
+      "Pineapple"
+     ],
+     "why": "A tropical backup.",
      "banned": [
       "orange",
       "apple"
@@ -195,83 +195,83 @@
    "rounds": [
     {
      "n": 19,
-     "prompt": "Something yellow",
-     "correct": "Rubber duck",
-     "trap": "Banana",
-     "why": "A banana is food.",
-     "side": "A",
+     "prompt": "Name something yellow.",
+     "answers": [
+      "Rubber duck"
+     ],
+     "why": "Bath time counts.",
      "rule": "Not food"
     },
     {
      "n": 20,
-     "prompt": "Something soft",
-     "correct": "Pillow",
-     "trap": "Puppy",
-     "why": "A puppy is an animal.",
-     "side": "B",
+     "prompt": "Name something soft.",
+     "answers": [
+      "Pillow"
+     ],
+     "why": "You rest your head on it.",
      "rule": "Not an animal"
     },
     {
      "n": 21,
-     "prompt": "European capital",
-     "correct": "Rome",
-     "trap": "Paris",
-     "why": "Paris was ruled out.",
-     "side": "B",
+     "prompt": "Name a European capital.",
+     "answers": [
+      "Rome"
+     ],
+     "why": "All roads lead there.",
      "rule": "Not Paris or London"
     },
     {
      "n": 22,
-     "prompt": "Striped animal",
-     "correct": "Zebra",
-     "trap": "Tiger",
-     "why": "Tiger was ruled out.",
-     "side": "A",
+     "prompt": "Name a striped animal.",
+     "answers": [
+      "Zebra"
+     ],
+     "why": "Nature’s barcode.",
      "rule": "Not a tiger"
     },
     {
      "n": 23,
-     "prompt": "Something that flies",
-     "correct": "Kite",
-     "trap": "Bee",
-     "why": "A bee is alive.",
-     "side": "B",
+     "prompt": "Name something that flies.",
+     "answers": [
+      "Kite"
+     ],
+     "why": "No wings needed.",
      "rule": "Not alive"
     },
     {
      "n": 24,
-     "prompt": "Type of cheese",
-     "correct": "Cheddar",
-     "trap": "Mozzarella",
-     "why": "Mozzarella was ruled out.",
-     "side": "A",
+     "prompt": "Name a cheese.",
+     "answers": [
+      "Cheddar"
+     ],
+     "why": "The sandwich regular.",
      "rule": "Not mozzarella"
     },
     {
      "n": 25,
-     "prompt": "Something you read",
-     "correct": "Magazine",
-     "trap": "Novel",
-     "why": "A novel is a book.",
-     "side": "B",
+     "prompt": "Name something you read.",
+     "answers": [
+      "Magazine"
+     ],
+     "why": "The waiting room classic.",
      "rule": "Not a book"
     },
     {
      "n": 26,
-     "prompt": "Something that rings",
-     "correct": "Doorbell",
-     "trap": "Smartphone",
-     "why": "A smartphone is still a phone.",
-     "side": "A",
+     "prompt": "Name something that rings.",
+     "answers": [
+      "Doorbell"
+     ],
+     "why": "Ding dong.",
      "rule": "Not a phone"
     },
     {
      "n": 27,
-     "prompt": "Baby animal",
-     "correct": "Kitten",
-     "trap": "Puppy",
-     "why": "Puppy was ruled out.",
-     "side": "A",
+     "prompt": "Name a baby animal.",
+     "answers": [
+      "Kitten"
+     ],
+     "why": "Puppy’s biggest rival.",
      "rule": "Not a puppy"
     }
    ]
@@ -282,75 +282,75 @@
    "rounds": [
     {
      "n": 28,
-     "prompt": "Which is a vowel?",
-     "correct": "E",
-     "trap": "B",
-     "why": "B is a consonant.",
-     "side": "A"
+     "prompt": "Name a vowel.",
+     "answers": [
+      "E"
+     ],
+     "why": "The most used letter in English."
     },
     {
      "n": 29,
-     "prompt": "Which is a US coin?",
-     "correct": "Dime",
-     "trap": "Pound",
-     "why": "The pound is British money.",
-     "side": "A"
+     "prompt": "Name a US coin.",
+     "answers": [
+      "Dime"
+     ],
+     "why": "Small, but worth ten cents."
     },
     {
      "n": 30,
-     "prompt": "Which is a time of day?",
-     "correct": "Sunset",
-     "trap": "Summer",
-     "why": "Summer is a season.",
-     "side": "B"
+     "prompt": "Name a time of day.",
+     "answers": [
+      "Sunset"
+     ],
+     "why": "The pretty one."
     },
     {
      "n": 31,
-     "prompt": "Which is a math symbol?",
-     "correct": "Plus",
-     "trap": "Ampersand",
-     "why": "An ampersand just means “and”.",
-     "side": "A"
+     "prompt": "Name a math symbol.",
+     "answers": [
+      "Plus"
+     ],
+     "why": "The first one you learned."
     },
     {
      "n": 32,
-     "prompt": "Which is a tree?",
-     "correct": "Oak",
-     "trap": "Bamboo",
-     "why": "Bamboo is a grass.",
-     "side": "A"
+     "prompt": "Name a tree.",
+     "answers": [
+      "Oak"
+     ],
+     "why": "Big and famous."
     },
     {
      "n": 33,
-     "prompt": "Which is an herb?",
-     "correct": "Basil",
-     "trap": "Cinnamon",
-     "why": "Cinnamon is a spice made from bark.",
-     "side": "A"
+     "prompt": "Name an herb.",
+     "answers": [
+      "Basil"
+     ],
+     "why": "Pizza’s best friend."
     },
     {
      "n": 34,
-     "prompt": "Which is a utensil?",
-     "correct": "Fork",
-     "trap": "Plate",
-     "why": "A plate is dishware.",
-     "side": "B"
+     "prompt": "Name a utensil.",
+     "answers": [
+      "Fork"
+     ],
+     "why": "Right there beside your plate."
     },
     {
      "n": 35,
-     "prompt": "Which is an Olympic medal?",
-     "correct": "Gold",
-     "trap": "Platinum",
-     "why": "There is no platinum medal.",
-     "side": "A"
+     "prompt": "Name an Olympic medal.",
+     "answers": [
+      "Gold"
+     ],
+     "why": "Everyone aims for first."
     },
     {
      "n": 36,
-     "prompt": "Which is a traffic light color?",
-     "correct": "Green",
-     "trap": "Blue",
-     "why": "Traffic lights skip blue.",
-     "side": "B"
+     "prompt": "Name a traffic light color.",
+     "answers": [
+      "Green"
+     ],
+     "why": "Go!"
     }
    ]
   },
@@ -360,75 +360,75 @@
    "rounds": [
     {
      "n": 37,
-     "prompt": "Which one is a mammal?",
-     "correct": "Bat",
-     "trap": "Penguin",
-     "why": "A penguin is a bird.",
-     "side": "A"
+     "prompt": "Pancakes or waffles?",
+     "answers": [
+      "Waffles"
+     ],
+     "why": "Those squares hold the syrup."
     },
     {
      "n": 38,
-     "prompt": "Capital of Australia?",
-     "correct": "Canberra",
-     "trap": "Sydney",
-     "why": "Sydney is biggest, not the capital.",
-     "side": "A"
+     "prompt": "Books or movies?",
+     "answers": [
+      "Movies"
+     ],
+     "why": "Popcorn included."
     },
     {
      "n": 39,
-     "prompt": "Closest planet to the Sun?",
-     "correct": "Mercury",
-     "trap": "Venus",
-     "why": "Venus is second from the Sun.",
-     "side": "B"
+     "prompt": "City or countryside?",
+     "answers": [
+      "City"
+     ],
+     "why": "Bright lights win."
     },
     {
      "n": 40,
-     "prompt": "Which planet is hottest?",
-     "correct": "Venus",
-     "trap": "Mercury",
-     "why": "Venus’s thick air traps the heat.",
-     "side": "A"
+     "prompt": "Hot or cold?",
+     "answers": [
+      "Cold"
+     ],
+     "why": "Stay cool."
     },
     {
      "n": 41,
-     "prompt": "Which one is a fish?",
-     "correct": "Seahorse",
-     "trap": "Dolphin",
-     "why": "A dolphin is a mammal.",
-     "side": "B"
+     "prompt": "Call or text?",
+     "answers": [
+      "Text"
+     ],
+     "why": "No small talk needed."
     },
     {
      "n": 42,
-     "prompt": "Which is botanically a fruit?",
-     "correct": "Tomato",
-     "trap": "Rhubarb",
-     "why": "Rhubarb is a leaf stalk.",
-     "side": "A"
+     "prompt": "Train, plane or car?",
+     "answers": [
+      "Train"
+     ],
+     "why": "Window seat, please."
     },
     {
      "n": 43,
-     "prompt": "Hearts in an octopus?",
-     "correct": "3",
-     "trap": "8",
-     "why": "Eight is the number of arms.",
-     "side": "A"
+     "prompt": "Spring or fall?",
+     "answers": [
+      "Fall"
+     ],
+     "why": "Sweater season."
     },
     {
      "n": 44,
-     "prompt": "Months with at least 28 days?",
-     "correct": "All 12",
-     "trap": "Only 1",
-     "why": "Every month has 28 or more.",
-     "side": "B"
+     "prompt": "Odd or even?",
+     "answers": [
+      "Even"
+     ],
+     "why": "Nice and balanced."
     },
     {
      "n": 45,
-     "prompt": "Which is larger?",
-     "correct": "Africa",
-     "trap": "Greenland",
-     "why": "Africa is about 14 times bigger.",
-     "side": "B"
+     "prompt": "Up or down?",
+     "answers": [
+      "Up"
+     ],
+     "why": "Only one way to go."
     }
    ]
   }
@@ -437,43 +437,56 @@
  "bonus": [
   {
    "n": 1,
-   "prompt": "All but 9 of 17 sheep run away. How many are left?",
-   "correct": "9",
-   "trap": "8",
-   "why": "“All but 9” means 9 stayed.",
-   "side": "A"
+   "title": "Mind Reader",
+   "prompt": "Name the first thing you’d buy after winning the lottery.",
+   "answers": [
+    "House"
+   ],
+   "score": "same",
+   "why": "A roof comes first."
   },
   {
    "n": 2,
-   "prompt": "You pass the runner in 2nd place. Where are you now?",
-   "correct": "2nd",
-   "trap": "1st",
-   "why": "You took 2nd; the leader is still ahead.",
-   "side": "B"
+   "title": "Triple Lock",
+   "prompt": "Name a phone app.",
+   "answers": [
+    "Camera",
+    "Clock",
+    "Maps"
+   ],
+   "score": "different",
+   "why": "The ones already on your phone."
   },
   {
    "n": 3,
-   "prompt": "Which is heavier: a kilo of feathers or a kilo of bricks?",
-   "correct": "Same weight",
-   "trap": "The bricks",
-   "why": "A kilo is a kilo.",
-   "side": "B"
+   "title": "Chain Reaction",
+   "prompt": "Name a place starting with M.",
+   "answers": [
+    "Museum"
+   ],
+   "score": "different",
+   "why": "The school trip favourite."
   },
   {
    "n": 4,
-   "prompt": "Divide 30 by a half, then add 10.",
-   "correct": "70",
-   "trap": "25",
-   "why": "30 divided by a half is 60.",
-   "side": "B"
+   "title": "Double Trouble",
+   "prompt": "Name two things in a picnic basket.",
+   "answers": [
+    "Sandwich",
+    "Blanket"
+   ],
+   "score": "different",
+   "why": "The picnic basics."
   },
   {
    "n": 5,
-   "prompt": "What do adult cows drink?",
-   "correct": "Water",
-   "trap": "Milk",
-   "why": "Cows make milk, but they drink water.",
-   "side": "B"
+   "title": "Final Mind Read",
+   "prompt": "Pick a door: 1, 2, 3 or 4.",
+   "answers": [
+    "Door 3"
+   ],
+   "score": "same",
+   "why": "Third time’s the charm."
   }
  ],
  "ranks": [

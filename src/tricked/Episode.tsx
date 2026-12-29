@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Box, enterStyle, FONT, glass, pop} from '../dontsay/ui';
+import {Box, enterStyle, FONT, glass, Lock, pop} from '../dontsay/ui';
 import {useKitFonts} from '../kit/tokens';
 import {QuizMatrixBadge} from '../quiz/components/hud';
 import {clamp01} from '../quiz/components/fx/rand';
@@ -26,41 +26,25 @@ const Background: React.FC<{t: number}> = ({t}) => (
   </AbsoluteFill>
 );
 
-const Mark: React.FC<{ok: boolean; k: number}> = ({ok, k}) => (
-  <svg width={76} height={76} viewBox="0 0 24 24" style={{position: 'absolute', right: -22, top: -26, transform: `scale(${k})`}}>
-    <circle cx={12} cy={12} r={11.5} fill={ok ? CYAN : TRAP} />
-    <path d={ok ? 'M6.5 12.5l3.6 3.6 7.4-7.8' : 'M8 8l8 8M16 8l-8 8'} fill="none" stroke={INK} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
+const CARD = {x: 340, y: 316, w: 600, h: 250};
 
-/** One of the two answer cards. `since` = seconds after the reveal (negative before it). */
-const Card: React.FC<{t: number; side: 'A' | 'B'; text: string; ok: boolean; since: number; size: number}> = ({t, side, text, ok, since, size}) => {
-  const revealed = since >= 0;
+/** A hidden answer: locked until the reveal, then it springs forward. */
+const Hidden: React.FC<{t: number; since: number; text: string; x: number; y: number; w: number; h: number; size: number; delay: number}> = ({t, since, text, x, y, w, h, size, delay}) => {
+  const shown = since >= 0;
   const k = pop(since, 0, 0.55, 0.32);
-  const gone = revealed ? clamp01((since - 0.15) / 0.55) : 0;
-  const shake = revealed && !ok ? Math.sin(since * 46) * 22 * Math.max(0, 1 - since / 0.6) : 0;
-  const lit = revealed && ok;
-  const transform = lit
-    ? `translateY(${-16 * k}px) scale(${1 + 0.09 * k})`
-    : `translateX(${shake}px) scale(${1 - 0.07 * gone})`;
   return (
-    <div style={{position: 'absolute', left: side === 'A' ? 90 : 670, top: 306, width: 520, height: 260, zIndex: lit ? 2 : 1, ...enterStyle(t, side === 'A' ? 0.25 : 0.36, 40)}}>
-      <div style={{position: 'absolute', inset: 0, transform, opacity: 1 - 0.68 * (ok ? 0 : gone)}}>
-        <div
-          style={{
-            ...glass(44),
-            position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '24px 30px 0',
-            fontSize: size, fontWeight: 800, lineHeight: 1.08,
-            ...(lit ? {background: 'linear-gradient(180deg, #F2FDFF, #9EEBFF)', color: INK, boxShadow: `0 0 0 6px ${CYAN}, 0 28px 70px ${CYAN}66`} : null),
-            ...(revealed && !ok ? {borderColor: TRAP} : null),
-          }}
-        >
+    <Box x={x} y={y} w={w} h={h} style={enterStyle(t, 0.25 + delay, 40)}>
+      {shown ? (
+        <div style={{width: '100%', height: '100%', borderRadius: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 20px', background: 'linear-gradient(180deg, #F2FDFF, #9EEBFF)', color: INK, fontSize: size, fontWeight: 800, lineHeight: 1.08, transform: `scale(${0.75 + 0.29 * k})`, boxShadow: `0 0 0 6px ${CYAN}, 0 28px 70px ${CYAN}66`}}>
           {text}
         </div>
-        <div style={{position: 'absolute', left: 22, top: 20, width: 58, height: 58, borderRadius: 18, background: lit ? INK : CYAN, color: lit ? CYAN : INK, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36, fontWeight: 800}}>{side}</div>
-        {revealed && <Mark ok={ok} k={pop(since, 0.08, 0.4, 0.35)} />}
-      </div>
-    </div>
+      ) : (
+        <div style={{...glass(44), width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16}}>
+          <Lock size={Math.min(84, h * 0.36)} />
+          <div style={{fontSize: 26, fontWeight: 700, opacity: 0.8}}>My answer</div>
+        </div>
+      )}
+    </Box>
   );
 };
 
@@ -69,11 +53,7 @@ const QuestionScene: React.FC<{s: Ask; t: number}> = ({s, t}) => {
   const since = t - s.revealAt;
   const left = Math.min(s.timerSec, s.revealAt - t);
   const rule = q.banned ? `Banned: ${q.banned.join(', ')}` : q.rule;
-  const a = q.side === 'A' ? q.correct : q.trap;
-  const b = q.side === 'B' ? q.correct : q.trap;
-  /** Same size on both cards, so the type never hints at the answer. */
-  const longest = Math.max(a.length, b.length);
-  const size = longest <= 5 ? 92 : longest <= 9 ? 72 : 56;
+  const count = q.answers.length;
   return (
     <>
       <Box x={56} y={44} w={330} h={52} style={{...glass(26), fontSize: 24, fontWeight: 700, gap: 10}}>
@@ -83,16 +63,21 @@ const QuestionScene: React.FC<{s: Ask; t: number}> = ({s, t}) => {
       <Box x={404} y={44} w={150} h={52} style={{...glass(26), fontSize: 24, fontWeight: 800, ...(s.bonus ? {background: CYAN, color: INK} : null)}}>
         {s.bonus ? 'Bonus' : `${q.n} / 45`}
       </Box>
-      <Box x={90} y={118} w={1100} h={rule ? 112 : 158} style={{padding: '0 20px', fontSize: q.prompt.length <= 30 ? 58 : 44, fontWeight: 800, lineHeight: 1.12, ...enterStyle(t, 0.05)}}>
+      <Box x={90} y={118} w={1100} h={rule || q.score ? 112 : 158} style={{padding: '0 20px', fontSize: q.prompt.length <= 34 ? 56 : 44, fontWeight: 800, lineHeight: 1.12, ...enterStyle(t, 0.05)}}>
         {q.prompt}
       </Box>
-      {rule && (
-        <Box x={90} y={230} w={1100} h={46} style={enterStyle(t, 0.18)}>
-          <div style={{...glass(23, '255,90,110'), padding: '7px 26px', fontSize: 26, fontWeight: 700}}>{rule}</div>
+      {(rule || q.score) && (
+        <Box x={90} y={232} w={1100} h={46} style={enterStyle(t, 0.18)}>
+          <div style={{...glass(23, rule ? '255,90,110' : '56,225,255'), padding: '7px 26px', fontSize: 26, fontWeight: 700}}>{rule ?? `${q.title}: ${q.score === 'same' ? 'same' : 'different'} = 1 point`}</div>
         </Box>
       )}
-      <Card t={t} side="A" text={a} ok={q.side === 'A'} since={since} size={size} />
-      <Card t={t} side="B" text={b} ok={q.side === 'B'} since={since} size={size} />
+      {q.answers.map((a, i) =>
+        count === 1 ? (
+          <Hidden key={a} t={t} since={since} text={a} {...CARD} size={a.length <= 7 ? 108 : 84} delay={0} />
+        ) : (
+          <Hidden key={a} t={t} since={since - i * 0.35} text={a} x={640 - (count * 360 - 30) / 2 + i * 360} y={CARD.y} w={330} h={CARD.h} size={a.length <= 6 ? 66 : 52} delay={i * 0.1} />
+        ),
+      )}
       {since < 0 ? (
         <div style={{opacity: clamp01((t - s.timerAt + 0.3) / 0.3)}}>
           <div style={{position: 'absolute', left: 170, top: 624, width: 840, height: 18, borderRadius: 9, background: 'rgba(255,255,255,0.14)', overflow: 'hidden'}}>
@@ -115,9 +100,9 @@ const Hook: React.FC<{t: number}> = ({t}) => (
       <div>Don’t Get</div>
       <div style={{color: CYAN}}>Tricked!</div>
     </Box>
-    <Box x={140} y={440} w={1000} h={60} style={{fontSize: 38, fontWeight: 700, ...enterStyle(t, 1)}}>Two cards. One is a trap.</Box>
+    <Box x={140} y={440} w={1000} h={60} style={{fontSize: 38, fontWeight: 700, ...enterStyle(t, 1)}}>I’ve already picked. Don’t say what I say.</Box>
     <Box x={140} y={510} w={1000} h={60} style={{fontSize: 32, fontWeight: 600, opacity: 0.85}}>
-      <div style={enterStyle(t, 2)}>One point for every right card. 50 to win.</div>
+      <div style={enterStyle(t, 2)}>One point every time you dodge my answer. 50 to win.</div>
     </Box>
   </>
 );
@@ -149,7 +134,7 @@ const sfxFor = (s: Scene): SfxEvent[] => {
   if (s.kind !== 'question') return [{sfx: 'swoosh-soft', at: 0, volume: 0.5}];
   const out: SfxEvent[] = [{sfx: 'swoosh-soft', at: 0, volume: 0.45}];
   for (let left = 3; left >= 1; left--) out.push({sfx: left === 1 ? 'tick-urgent' : 'tick', at: s.revealAt - left, volume: 0.6});
-  out.push({sfx: 'reveal-soft', at: s.revealAt}, {sfx: 'thump', at: s.revealAt + 0.15, volume: 0.35});
+  out.push({sfx: 'reveal-soft', at: s.revealAt});
   return out;
 };
 

@@ -17,19 +17,13 @@ export const TrickedThumb: React.FC = () => {
   }, [handle]);
   if (!ready) return null;
   const line: React.CSSProperties = {position: 'absolute', left: 0, right: 0, textAlign: 'center', lineHeight: 1, fontSize: 188, whiteSpace: 'nowrap', textShadow: '8px 9px 0 #02061A'};
-  const card = (letter: string, word: string, left: number, tilt: number, fill: string) => (
-    <div style={{position: 'absolute', left, top: 456, width: 500, height: 204, borderRadius: 40, background: fill, color: INK, transform: `rotate(${tilt}deg)`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 28, boxShadow: '12px 14px 0 #02061A'}}>
-      <div style={{width: 92, height: 92, borderRadius: 26, background: INK, color: '#fff', fontSize: 62, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{letter}</div>
-      <div style={{fontSize: 76}}>{word}</div>
-    </div>
-  );
   return (
     <AbsoluteFill style={{fontFamily: 'ThumbAnton', color: '#fff', background: `radial-gradient(ellipse 80% 75% at 50% 45%, #1B348A 0%, ${NAVY} 60%, #040820 100%)`}}>
       <div style={{...line, top: 26}}>DON’T GET</div>
       <div style={{...line, top: 228, color: CYAN}}>TRICKED!</div>
-      {card('A', 'PEANUT', 88, -3, '#fff')}
-      {card('B', 'HAZELNUT', 692, 3, '#fff')}
-      <div style={{position: 'absolute', left: 570, top: 488, width: 140, height: 140, borderRadius: '50%', background: INK, border: `6px solid ${CYAN}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 56}}>NUT?</div>
+      <div style={{position: 'absolute', left: 290, top: 462, width: 700, height: 206, borderRadius: 44, background: '#fff', color: INK, transform: 'rotate(-2deg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 92, boxShadow: '12px 14px 0 #02061A'}}>
+        MY ANSWER: ?
+      </div>
       <Img src={staticFile('brand/quiz-matrix-bulb.png')} style={{position: 'absolute', left: 30, top: 28, width: 130, height: 130}} />
     </AbsoluteFill>
   );
