@@ -1,0 +1,484 @@
+{
+ "title": "Don't Say the Same as Me",
+ "hearts": 3,
+ "hook": [
+  "I've already picked.",
+  "Say what I say, lose a heart.",
+  "Surprise me, score a point.",
+  "No changing your answer!"
+ ],
+ "scoring": "Fifty points are up for grabs.",
+ "teaser": {
+  "round": 45,
+  "lines": [
+   "Left or right?",
+   "Three seconds. Choose carefully.",
+   "That's the last level. Let's start easy."
+  ]
+ },
+ "levels": [
+  {
+   "id": "l1",
+   "name": "Warm-Up",
+   "timerSec": 5,
+   "accent": "#34C759",
+   "intro": "Level one. The warm-up. Three fresh hearts.",
+   "rounds": [
+    {
+     "n": 1,
+     "prompt": "Name something in a bathroom.",
+     "answer": "Toothbrush",
+     "quip": "Minty."
+    },
+    {
+     "n": 2,
+     "prompt": "Name something you find at the beach.",
+     "answer": "Seashell",
+     "quip": "Listen close."
+    },
+    {
+     "n": 3,
+     "prompt": "Name a job.",
+     "answer": "Firefighter",
+     "quip": "Hot work."
+    },
+    {
+     "n": 4,
+     "prompt": "Name a board game.",
+     "answer": "Chess",
+     "quip": "Your move."
+    },
+    {
+     "n": 5,
+     "prompt": "Name a flower.",
+     "answer": "Tulip",
+     "quip": "Spring is coming."
+    },
+    {
+     "n": 6,
+     "prompt": "Name something with wheels.",
+     "answer": "Skateboard",
+     "quip": "Kickflip."
+    },
+    {
+     "n": 7,
+     "prompt": "Name a sandwich filling.",
+     "answer": "Cheese",
+     "quip": "So melty."
+    },
+    {
+     "n": 8,
+     "prompt": "Name something in the sky.",
+     "answer": "Cloud",
+     "quip": "Head in it."
+    },
+    {
+     "n": 9,
+     "prompt": "Name a type of hat.",
+     "answer": "Beanie",
+     "quip": "Stay warm."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "name": "Banned List",
+   "timerSec": 5,
+   "accent": "#FF453A",
+   "intro": "Level two. Hearts reset. Say a banned answer, and it counts as a match.",
+   "rounds": [
+    {
+     "n": 10,
+     "prompt": "Name something you charge.",
+     "answer": "Headphones",
+     "quip": "Still tangled.",
+     "banned": [
+      "Phone"
+     ]
+    },
+    {
+     "n": 11,
+     "prompt": "Name a jungle animal.",
+     "answer": "Gorilla",
+     "quip": "Big hugs.",
+     "banned": [
+      "Monkey",
+      "Tiger"
+     ]
+    },
+    {
+     "n": 12,
+     "prompt": "Name a movie snack.",
+     "answer": "Nachos",
+     "quip": "Too crunchy.",
+     "banned": [
+      "Popcorn"
+     ]
+    },
+    {
+     "n": 13,
+     "prompt": "Name something in a classroom.",
+     "answer": "Whiteboard",
+     "quip": "Squeaky.",
+     "banned": [
+      "Desk",
+      "Chair"
+     ]
+    },
+    {
+     "n": 14,
+     "prompt": "Name a theme park ride.",
+     "answer": "Ferris wheel",
+     "quip": "What a view.",
+     "banned": [
+      "Roller coaster"
+     ]
+    },
+    {
+     "n": 15,
+     "prompt": "Name an insect.",
+     "answer": "Ladybug",
+     "quip": "So spotty.",
+     "banned": [
+      "Ant",
+      "Bee"
+     ]
+    },
+    {
+     "n": 16,
+     "prompt": "Name something you plug in.",
+     "answer": "Toaster",
+     "quip": "Pop!",
+     "banned": [
+      "TV"
+     ]
+    },
+    {
+     "n": 17,
+     "prompt": "Name a Halloween costume.",
+     "answer": "Pirate",
+     "quip": "Arr!",
+     "banned": [
+      "Witch",
+      "Ghost"
+     ]
+    },
+    {
+     "n": 18,
+     "prompt": "Name a soup.",
+     "answer": "Tomato soup",
+     "quip": "Grilled cheese, please.",
+     "banned": [
+      "Chicken noodle"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "name": "Filters",
+   "timerSec": 4,
+   "accent": "#38E1FF",
+   "intro": "Level three. Hearts reset. Sneaky filters, and only four seconds.",
+   "rounds": [
+    {
+     "n": 19,
+     "prompt": "Name a tool.",
+     "answer": "Wrench",
+     "quip": "Tighten up.",
+     "rule": "Not a hammer"
+    },
+    {
+     "n": 20,
+     "prompt": "Name a vehicle.",
+     "answer": "Submarine",
+     "quip": "Dive, dive.",
+     "rule": "Nothing with wheels"
+    },
+    {
+     "n": 21,
+     "prompt": "Name something that opens.",
+     "answer": "Umbrella",
+     "quip": "Not indoors!",
+     "rule": "Not a door"
+    },
+    {
+     "n": 22,
+     "prompt": "Name something that melts.",
+     "answer": "Candle",
+     "quip": "Make a wish.",
+     "rule": "Not ice or ice cream"
+    },
+    {
+     "n": 23,
+     "prompt": "Name a piece of furniture.",
+     "answer": "Bookshelf",
+     "quip": "So smart.",
+     "rule": "Nothing you sit on"
+    },
+    {
+     "n": 24,
+     "prompt": "Name something that makes noise.",
+     "answer": "Alarm clock",
+     "quip": "Snooze.",
+     "rule": "Not an animal"
+    },
+    {
+     "n": 25,
+     "prompt": "Name something people collect.",
+     "answer": "Stamps",
+     "quip": "Old school.",
+     "rule": "Not money"
+    },
+    {
+     "n": 26,
+     "prompt": "Name a room in a house.",
+     "answer": "Attic",
+     "quip": "Spooky.",
+     "rule": "Not a bedroom or kitchen"
+    },
+    {
+     "n": 27,
+     "prompt": "Name something sticky.",
+     "answer": "Tape",
+     "quip": "Stuck with me.",
+     "rule": "Not food"
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "name": "Speed Run",
+   "timerSec": 3,
+   "accent": "#FF9F0A",
+   "intro": "Level four. Hearts reset. Three seconds. Go fast.",
+   "rounds": [
+    {
+     "n": 28,
+     "prompt": "Name a shape.",
+     "answer": "Triangle",
+     "quip": "Pointy."
+    },
+    {
+     "n": 29,
+     "prompt": "Name a finger.",
+     "answer": "Thumb",
+     "quip": "Thumbs up."
+    },
+    {
+     "n": 30,
+     "prompt": "Name a metal.",
+     "answer": "Silver",
+     "quip": "Second place."
+    },
+    {
+     "n": 31,
+     "prompt": "Name a gemstone.",
+     "answer": "Emerald",
+     "quip": "Very green."
+    },
+    {
+     "n": 32,
+     "prompt": "Name a dinosaur.",
+     "answer": "Stegosaurus",
+     "quip": "Spiky."
+    },
+    {
+     "n": 33,
+     "prompt": "Name a continent.",
+     "answer": "Africa",
+     "quip": "Huge."
+    },
+    {
+     "n": 34,
+     "prompt": "Name a zodiac sign.",
+     "answer": "Leo",
+     "quip": "Drama."
+    },
+    {
+     "n": 35,
+     "prompt": "Name one of the five senses.",
+     "answer": "Smell",
+     "quip": "Something's cooking."
+    },
+    {
+     "n": 36,
+     "prompt": "Name a chess piece.",
+     "answer": "Knight",
+     "quip": "L-shaped."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "name": "Final Boss",
+   "timerSec": 3,
+   "accent": "#BF5AF2",
+   "intro": "Final level. Hearts reset. Only a few choices. Good luck.",
+   "rounds": [
+    {
+     "n": 37,
+     "prompt": "Left or right?",
+     "answer": "Left",
+     "quip": "Lefties win."
+    },
+    {
+     "n": 38,
+     "prompt": "Day or night?",
+     "answer": "Night",
+     "quip": "Lights out."
+    },
+    {
+     "n": 39,
+     "prompt": "Mountains or lake?",
+     "answer": "Lake",
+     "quip": "Splash."
+    },
+    {
+     "n": 40,
+     "prompt": "Window seat or aisle?",
+     "answer": "Aisle",
+     "quip": "Leg room."
+    },
+    {
+     "n": 41,
+     "prompt": "Early bird or night owl?",
+     "answer": "Night owl",
+     "quip": "Hoot."
+    },
+    {
+     "n": 42,
+     "prompt": "Fire, water, or air?",
+     "answer": "Water",
+     "quip": "Stay fresh."
+    },
+    {
+     "n": 43,
+     "prompt": "Past or future?",
+     "answer": "Future",
+     "quip": "See you there."
+    },
+    {
+     "n": 44,
+     "prompt": "Circle, square, or star?",
+     "answer": "Star",
+     "quip": "Shine."
+    },
+    {
+     "n": 45,
+     "prompt": "A, B, or C?",
+     "answer": "B",
+     "quip": "Right in the middle."
+    }
+   ]
+  }
+ ],
+ "bonus": [
+  {
+   "id": "b1",
+   "type": "mind-reader",
+   "title": "Mind Reader",
+   "afterRound": 9,
+   "prompt": "Name something you'd take to a desert island.",
+   "say": "Bonus one. Mind reader. What would you take to a desert island?",
+   "reveal": "A flashlight. Great minds!",
+   "answers": [
+    "Flashlight"
+   ],
+   "score": "same",
+   "timerSec": 5
+  },
+  {
+   "id": "b2",
+   "type": "triple-lock",
+   "title": "Triple Lock",
+   "afterRound": 18,
+   "prompt": "Pick an emoji. Dodge my three.",
+   "say": "Bonus two. Triple lock. Pick an emoji, and dodge all three of mine.",
+   "reveal": "Heart. Fire. Crying laughing.",
+   "answers": [
+    "Heart",
+    "Fire",
+    "Crying laughing"
+   ],
+   "score": "different",
+   "timerSec": 5
+  },
+  {
+   "id": "b3",
+   "type": "chain-reaction",
+   "title": "Chain Reaction",
+   "afterRound": 27,
+   "prompt": "Name a food. Starts with B.",
+   "say": "Bonus three. Chain reaction. Name a food that starts with B.",
+   "reveal": "Burger. Did you bite?",
+   "answers": [
+    "Burger"
+   ],
+   "score": "different",
+   "timerSec": 5
+  },
+  {
+   "id": "b4",
+   "type": "triple-lock",
+   "title": "Double Trouble",
+   "afterRound": 36,
+   "prompt": "Name two things in a wallet.",
+   "say": "Bonus four. Double trouble. Name two things in a wallet, and dodge both of mine.",
+   "reveal": "Receipt. Photo.",
+   "answers": [
+    "Receipt",
+    "Photo"
+   ],
+   "score": "different",
+   "timerSec": 5
+  },
+  {
+   "id": "b5",
+   "type": "mind-reader",
+   "title": "Final Mind Read",
+   "afterRound": 45,
+   "prompt": "Pick an hour on a clock.",
+   "say": "Last bonus. Read my mind. Pick an hour on a clock.",
+   "reveal": "Nine o'clock. Did you feel it?",
+   "answers": [
+    "9 o'clock"
+   ],
+   "score": "same",
+   "timerSec": 5
+  }
+ ],
+ "resultLines": [],
+ "checkIn": {
+  "afterRound": 22,
+  "line": "Halfway there. How many hearts?"
+ },
+ "ranksIntro": "You made it! Add up your points and tell me your rank.",
+ "ranks": [
+  [
+   0,
+   24,
+   "Copycat"
+  ],
+  [
+   25,
+   34,
+   "Rookie"
+  ],
+  [
+   35,
+   42,
+   "Rebel"
+  ],
+  [
+   43,
+   47,
+   "Mastermind"
+  ],
+  [
+   48,
+   50,
+   "Legend"
+  ]
+ ]
+}
