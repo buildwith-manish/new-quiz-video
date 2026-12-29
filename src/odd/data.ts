@@ -21,4 +21,34 @@ export const PUZZLES = [
   // Level 5: 24 tiles, odd positions are all different
   {n: 37, level: 4, odd: 16}, {n: 38, level: 4, odd: 20}, {n: 39, level: 4, odd: 19}, {n: 40, level: 4, odd: 3}, {n: 41, level: 4, odd: 8}, {n: 42, level: 4, odd: 21}, {n: 43, level: 4, odd: 23}, {n: 44, level: 4, odd: 0}, {n: 45, level: 4, odd: 5},
 ];
-export const frames = (level: number) => Math.round((INTRO + LEVELS[level].timer + REVEAL) * FPS);
+
+export type Mode = 'two' | 'rotate' | 'flash' | 'mirror' | 'move';
+export type Round = {
+  key: string; label: string; title: string; done: string; bonus: boolean;
+  /** Picture number: tiles use public/odd-cut/NNa.png, the odd tile NNb.png (mirror round: NNa.png flipped). */
+  n: number; cols: number; rows: number; timer: number;
+  /** Fixed odd tile indexes. */
+  odd: number[]; mode?: Mode;
+  /** flash round: seconds the pictures stay visible before they are covered. */
+  flash?: number;
+};
+
+const puzzleRounds = (level: number): Round[] =>
+  PUZZLES.filter((p) => p.level === level).map((p) => ({
+    key: `p${p.n}`, label: `Level ${level + 1}`, title: 'Spot the odd one out', done: 'There it is!', bonus: false,
+    n: p.n, ...LEVELS[level], odd: [p.odd],
+  }));
+
+/** One bonus after each level. Each reuses a picture pair that suits its trick. */
+export const BONUS: Round[] = [
+  {key: 'b1', label: 'Bonus 1', title: 'Find TWO odd ones', done: 'There they are!', bonus: true, n: 3, cols: 4, rows: 3, timer: 8, odd: [1, 10], mode: 'two'},
+  {key: 'b2', label: 'Bonus 2', title: 'The tiles are spinning!', done: 'There it is!', bonus: true, n: 14, cols: 4, rows: 4, timer: 8, odd: [6], mode: 'rotate'},
+  {key: 'b3', label: 'Bonus 3', title: 'Look fast: 3 seconds!', done: 'There it is!', bonus: true, n: 27, cols: 4, rows: 4, timer: 7, odd: [9], mode: 'flash', flash: 3},
+  {key: 'b4', label: 'Bonus 4', title: 'One tile is mirrored', done: 'There it is!', bonus: true, n: 35, cols: 5, rows: 4, timer: 9, odd: [12], mode: 'mirror'},
+  {key: 'b5', label: 'Bonus 5', title: 'The grid is moving!', done: 'There it is!', bonus: true, n: 28, cols: 5, rows: 4, timer: 10, odd: [7], mode: 'move'},
+];
+
+export const ROUNDS: Round[] = [0, 1, 2, 3, 4].flatMap((l) => [...puzzleRounds(l), BONUS[l]]);
+export const roundFrames = (r: Round) => Math.round((INTRO + r.timer + REVEAL) * FPS);
+export const STARTS = ROUNDS.reduce<number[]>((a, r, i) => [...a, i ? a[i - 1] + roundFrames(ROUNDS[i - 1]) : 0], []);
+export const TOTAL = STARTS[ROUNDS.length - 1] + roundFrames(ROUNDS[ROUNDS.length - 1]);
