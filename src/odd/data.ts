@@ -8,12 +8,17 @@ export const LEVELS = [
   {cols: 5, rows: 4, timer: 8},
   {cols: 6, rows: 4, timer: 10},
 ];
-/** odd = fixed tile index, left to right then top to bottom. One sample per level until approved. */
+/** odd = fixed tile index, left to right then top to bottom. Chosen once at random, never changes between renders. */
 export const PUZZLES = [
-  {n: 1, level: 0, odd: 5},
-  {n: 10, level: 1, odd: 2},
-  {n: 19, level: 2, odd: 11},
-  {n: 28, level: 3, odd: 13},
-  {n: 37, level: 4, odd: 16},
+  // Level 1: 9 tiles, odd positions are all different
+  {n: 1, level: 0, odd: 5}, {n: 2, level: 0, odd: 0}, {n: 3, level: 0, odd: 6}, {n: 4, level: 0, odd: 7}, {n: 5, level: 0, odd: 1}, {n: 6, level: 0, odd: 4}, {n: 7, level: 0, odd: 3}, {n: 8, level: 0, odd: 8}, {n: 9, level: 0, odd: 2},
+  // Level 2: 12 tiles, odd positions are all different
+  {n: 10, level: 1, odd: 2}, {n: 11, level: 1, odd: 0}, {n: 12, level: 1, odd: 3}, {n: 13, level: 1, odd: 7}, {n: 14, level: 1, odd: 1}, {n: 15, level: 1, odd: 9}, {n: 16, level: 1, odd: 11}, {n: 17, level: 1, odd: 4}, {n: 18, level: 1, odd: 10},
+  // Level 3: 16 tiles, odd positions are all different
+  {n: 19, level: 2, odd: 11}, {n: 20, level: 2, odd: 14}, {n: 21, level: 2, odd: 7}, {n: 22, level: 2, odd: 12}, {n: 23, level: 2, odd: 10}, {n: 24, level: 2, odd: 15}, {n: 25, level: 2, odd: 4}, {n: 26, level: 2, odd: 0}, {n: 27, level: 2, odd: 2},
+  // Level 4: 20 tiles, odd positions are all different
+  {n: 28, level: 3, odd: 13}, {n: 29, level: 3, odd: 0}, {n: 30, level: 3, odd: 7}, {n: 31, level: 3, odd: 1}, {n: 32, level: 3, odd: 16}, {n: 33, level: 3, odd: 17}, {n: 34, level: 3, odd: 14}, {n: 35, level: 3, odd: 15}, {n: 36, level: 3, odd: 12},
+  // Level 5: 24 tiles, odd positions are all different
+  {n: 37, level: 4, odd: 16}, {n: 38, level: 4, odd: 20}, {n: 39, level: 4, odd: 19}, {n: 40, level: 4, odd: 3}, {n: 41, level: 4, odd: 8}, {n: 42, level: 4, odd: 21}, {n: 43, level: 4, odd: 23}, {n: 44, level: 4, odd: 0}, {n: 45, level: 4, odd: 5},
 ];
 export const frames = (level: number) => Math.round((INTRO + LEVELS[level].timer + REVEAL) * FPS);

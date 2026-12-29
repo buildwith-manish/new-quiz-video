@@ -54,7 +54,7 @@ const Puzzle: React.FC<{i: number}> = ({i}) => {
   );
 };
 
-export const OddSample: React.FC = () => {
+export const OddOneOut: React.FC = () => {
   useKitFonts();
   const t = useCurrentFrame() / FPS;
   const {width} = useVideoConfig();
