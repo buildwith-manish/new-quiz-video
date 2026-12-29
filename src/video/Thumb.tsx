@@ -7,9 +7,9 @@ const STICKER =
   'saturate(1.12) contrast(1.06) drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) ' +
   'drop-shadow(4px 4px 0 #fff) drop-shadow(-4px -4px 0 #fff) drop-shadow(4px -4px 0 #fff) drop-shadow(-4px 4px 0 #fff) drop-shadow(10px 12px 0 #000)';
 
-export type ThumbProps = {title: [string, string, string]; joiner?: string; images: string[]};
+export type ThumbProps = {title: [string, string, string]; joiner?: string; images: string[]; /** Index of the picture to frame as the odd one (same glow as the video's reveal). */ odd?: number};
 
-export const Thumb: React.FC<ThumbProps> = ({title, joiner, images}) => {
+export const Thumb: React.FC<ThumbProps> = ({title, joiner, images, odd}) => {
   const [handle] = useState(() => delayRender('Anton font'));
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -33,7 +33,12 @@ export const Thumb: React.FC<ThumbProps> = ({title, joiner, images}) => {
         {title[0]} <span style={{color: CYAN}}>{title[1]}</span> {title[2]}
       </div>
       {images.map((src, i) => (
-        <Img key={src} src={staticFile(src)} style={{position: 'absolute', ...(images.length === 3 ? {left: 45 + i * 405, width: 380} : {left: i ? 715 : 100, width: 465}), top: 212, height: 385, objectFit: 'contain', filter: STICKER}} />
+        <React.Fragment key={`${src}-${i}`}>
+          {odd === i && (
+            <div style={{position: 'absolute', left: 45 + i * 405 - 6, top: 206, width: 392, height: 397, borderRadius: 74, boxSizing: 'border-box', border: `8px solid ${CYAN}`, background: '#17284f', boxShadow: `0 0 60px ${CYAN}, 10px 12px 0 #000`}} />
+          )}
+          <Img src={staticFile(src)} style={{position: 'absolute', ...(images.length === 3 ? {left: 45 + i * 405, width: 380} : {left: i ? 715 : 100, width: 465}), top: 212, height: 385, objectFit: 'contain', filter: STICKER}} />
+        </React.Fragment>
       ))}
       {joiner ? <div style={{...text, top: 332, fontSize: 130, color: CYAN}}>{joiner}</div> : null}
       <div style={{position: 'absolute', left: 0, right: 0, bottom: 28, display: 'flex', justifyContent: 'center'}}>

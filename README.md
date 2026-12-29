@@ -7,3 +7,13 @@
 - Voiceover: add `public/voiceover-dontsay/<id>.mp3` and its length in `episodes/dontsay.voice.json`. Until then timing is estimated and there is no voice.
 - Music: the two tracks in `public/music/` come from the Christmas video. Replace them (same file names, update the lengths in `src/dontsay/Music.tsx`).
 - Render and upload: GitHub Actions. Upload needs the YouTube secrets added to the new repo.
+
+## Spot the Odd One Out (branch `spot-the-odd-one-out`)
+
+45 puzzles (9 per level) + 5 bonus rounds, one after each level. 2560x1440 at 60 fps, preset `final-4k` renders 3840x2160.
+
+- Compositions: `OddOneOut` (the video, about 9:15) and `OddOneOutThumb` (the thumbnail, same look as `DontSayThumb`).
+- Grids 3x3, 4x3, 4x4, 5x4, 6x4 with timers 6, 6, 7, 8, 10 s. Odd tile positions are fixed numbers in `src/odd/data.ts`.
+- Bonus rounds (`BONUS` in `src/odd/data.ts`): two odd ones, rotating tiles, 3-second flash, one mirrored tile, moving grid.
+- Art: `python3 scripts/odd_art.py` draws every a/b pair (needs `cairosvg`), `python3 scripts/odd_prepare.py [n ...]` cuts the white backgrounds
+  and checks each change is big enough for a phone, `python3 scripts/odd_contact.py [n ...]` writes contact sheets to `tmp/`.
