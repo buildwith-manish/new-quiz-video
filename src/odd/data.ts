@@ -24,15 +24,14 @@ export const PUZZLES = [
   {n: 37, level: 4, odd: 16}, {n: 38, level: 4, odd: 20}, {n: 39, level: 4, odd: 19}, {n: 40, level: 4, odd: 3}, {n: 41, level: 4, odd: 8}, {n: 42, level: 4, odd: 21}, {n: 43, level: 4, odd: 23}, {n: 44, level: 4, odd: 0}, {n: 45, level: 4, odd: 5},
 ];
 
-export type Mode = 'two' | 'rotate' | 'flash' | 'mirror' | 'move';
 export type Round = {
   key: string; label: string; title: string; done: string; bonus: boolean;
-  /** Picture number: tiles use public/odd-cut/NNa.png, the odd tile NNb.png (mirror round: NNa.png flipped). */
+  /** Picture number: tiles use public/odd-cut/NNa.png, the odd tile NNb.png . */
   n: number; cols: number; rows: number; timer: number;
   /** Fixed odd tile indexes. */
-  odd: number[]; mode?: Mode;
-  /** flash round: seconds the pictures stay visible before they are covered. */
-  flash?: number;
+  odd: number[]; mode?: 'vanish' | 'cups' | 'count' | 'pair' | 'scramble';
+  /** bonus only: line on the rule card. */
+  rule?: string;
 };
 
 const puzzleRounds = (level: number): Round[] =>
@@ -41,13 +40,13 @@ const puzzleRounds = (level: number): Round[] =>
     n: p.n, ...LEVELS[level], odd: [p.odd],
   }));
 
-/** One bonus after each level. Each reuses a picture pair that suits its trick. */
+/** One mini game after each level. */
 export const BONUS: Round[] = [
-  {key: 'b1', label: 'Bonus 1', title: 'Find TWO odd ones', done: 'There they are!', bonus: true, n: 3, cols: 4, rows: 3, timer: 8, odd: [1, 10], mode: 'two'},
-  {key: 'b2', label: 'Bonus 2', title: 'The tiles are spinning!', done: 'There it is!', bonus: true, n: 14, cols: 4, rows: 4, timer: 8, odd: [6], mode: 'rotate'},
-  {key: 'b3', label: 'Bonus 3', title: 'Look fast: 3 seconds!', done: 'There it is!', bonus: true, n: 10, cols: 4, rows: 4, timer: 7, odd: [9], mode: 'flash', flash: 3},
-  {key: 'b4', label: 'Bonus 4', title: 'One tile is mirrored', done: 'There it is!', bonus: true, n: 35, cols: 5, rows: 4, timer: 9, odd: [12], mode: 'mirror'},
-  {key: 'b5', label: 'Bonus 5', title: 'The grid is moving!', done: 'There it is!', bonus: true, n: 28, cols: 5, rows: 4, timer: 10, odd: [7], mode: 'move'},
+  {key: 'b1', label: 'Bonus 1', title: 'What vanished?', done: 'Here it is!', rule: 'Memorise 8 pictures. One will disappear.', bonus: true, mode: 'vanish', timer: 10, n: 0, cols: 1, rows: 1, odd: []},
+  {key: 'b2', label: 'Bonus 2', title: 'Follow the star', done: 'Found it!', rule: 'It hides under a cup. Do not blink!', bonus: true, mode: 'cups', timer: 11, n: 0, cols: 1, rows: 1, odd: []},
+  {key: 'b3', label: 'Bonus 3', title: 'Count the bees', done: 'Counted!', rule: 'Only the bees. Ignore everything else.', bonus: true, mode: 'count', timer: 10, n: 0, cols: 1, rows: 1, odd: []},
+  {key: 'b4', label: 'Bonus 4', title: 'Find the only pair', done: 'There they are!', rule: 'Just one picture appears twice.', bonus: true, mode: 'pair', timer: 10, n: 0, cols: 1, rows: 1, odd: []},
+  {key: 'b5', label: 'Bonus 5', title: 'What is this picture?', done: 'Solved!', rule: 'Guess before the pieces fall into place.', bonus: true, mode: 'scramble', timer: 8, n: 0, cols: 1, rows: 1, odd: []},
 ];
 
 export const ROUNDS: Round[] = [0, 1, 2, 3, 4].flatMap((l) => [...puzzleRounds(l), BONUS[l]]);
