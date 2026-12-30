@@ -80,7 +80,7 @@ export const OddOneOut: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#060814'}}>
       <div style={{position: 'absolute', width: 1280, height: 720, transform: `scale(${width / 1280})`, transformOrigin: '0 0', overflow: 'hidden', color: '#fff', fontFamily: FONT}}>
-        <Background t={t} accent={CYAN} />
+        <Background t={t} accent={CYAN} frame={false} />
         {ROUNDS.map((r, i) => (
           <Sequence key={r.key} from={STARTS[i]} durationInFrames={roundFrames(r)} layout="none">
             <RoundView i={i} />

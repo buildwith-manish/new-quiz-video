@@ -28,10 +28,10 @@ export const glass = (radius = 34, tint = '255,255,255'): React.CSSProperties =>
   boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.28), 0 18px 44px rgba(0,0,0,0.38)',
 });
 
-export const Background: React.FC<{t: number; accent: string}> = ({t, accent}) => (
+export const Background: React.FC<{t: number; accent: string; frame?: boolean}> = ({t, accent, frame = true}) => (
   <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 70% 60% at 50% 58%, #16264f 0%, #060814 78%)'}}>
     <div style={{position: 'absolute', inset: 0, opacity: 0.8 + 0.2 * Math.sin(t * 0.8), background: `radial-gradient(640px 420px at 50% 52%, ${accent}22, transparent 70%)`}} />
-    <div style={{position: 'absolute', inset: 0, border: '5px solid #38E1FF', boxSizing: 'border-box'}} />
+    {frame && <div style={{position: 'absolute', inset: 0, border: '5px solid #38E1FF', boxSizing: 'border-box'}} />}
   </div>
 );
 
