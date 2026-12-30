@@ -2,13 +2,23 @@ import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {useKitFonts} from '../kit/tokens';
 import {Background, FONT, GOLD as CYAN, RED, glass, pop} from '../dontsay/ui';
-import {FPS, INTRO, ROUNDS, STARTS, roundFrames} from './data';
+import {BONUS_CARD, FPS, INTRO, ROUNDS, STARTS, roundFrames} from './data';
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
+const RULES = {
+  two: 'Two tiles are different. Find both!',
+  rotate: 'Keep your eyes on every spin',
+  flash: 'You get 3 seconds before they hide',
+  mirror: 'One picture faces the wrong way',
+  move: 'Track the odd one while it slides',
+};
+
 const RoundView: React.FC<{i: number}> = ({i}) => {
-  const t = useCurrentFrame() / FPS;
+  const frame = useCurrentFrame();
   const r = ROUNDS[i];
+  const lead = r.bonus ? BONUS_CARD : 0;
+  const t = frame / FPS - lead;
   const {cols, rows, timer, odd, mode, flash = 0} = r;
   const revealAt = INTRO + timer;
   const left = Math.min(timer, Math.max(0, revealAt - t));
@@ -24,6 +34,19 @@ const RoundView: React.FC<{i: number}> = ({i}) => {
   const cover = mode !== 'flash' ? 0 : t < coverAt ? 0 : t < revealAt ? clamp01((t - coverAt) / 0.18) : clamp01(1 - (t - revealAt) / 0.25);
   const headline = t >= revealAt ? r.done : mode === 'flash' ? (t < coverAt ? 'Look fast!' : 'Where was the odd one?') : r.title;
   const pill: React.CSSProperties = {...glass(999), position: 'absolute', top: 24, height: 58, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700};
+  if (t < 0) {
+    const inK = pop(t + BONUS_CARD, 0, 0.5, 0.25);
+    return (
+      <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: clamp01(-t / 0.2)}}>
+        <div style={{...glass(48), width: 860, padding: '56px 40px', textAlign: 'center', transform: `scale(${0.85 + 0.15 * inK})`, opacity: clamp01(inK), border: `3px solid ${CYAN}`}}>
+          <div style={{fontSize: 40, fontWeight: 800, color: '#FFD23F', letterSpacing: 4}}>{r.label.toUpperCase()}</div>
+          <div style={{fontSize: 60, fontWeight: 800, marginTop: 18}}>{r.title}</div>
+          <div style={{fontSize: 30, marginTop: 20, color: CYAN}}>{RULES[mode!]}</div>
+        </div>
+        <Audio src={staticFile('sfx/swish.wav')} volume={0.6} />
+      </div>
+    );
+  }
   return (
     <>
       <div style={{...pill, left: 50, width: 190, fontSize: 28, color: r.bonus ? '#FFD23F' : '#fff'}}>{r.label}</div>
@@ -41,7 +64,7 @@ const RoundView: React.FC<{i: number}> = ({i}) => {
         // Moving grid: rows slide in opposite directions and the tiles bob; everything settles at the reveal.
         const calm = 1 - dim;
         const mx = mode === 'move' ? 78 * calm * Math.sin(t * 1.15 + row * 1.7) * (row % 2 ? 1 : -1) : 0;
-        const my = mode === 'move' ? 14 * calm * Math.sin(t * 1.7 + c * 0.9) : 0;
+        const my = mode === 'move' ? 6 * calm * Math.sin(t * 1.7 + c * 0.9) : 0;
         // Rotating tiles: each picture turns steadily, then eases to the nearest upright angle at the reveal.
         const spin = (c % 2 ? 1 : -1) * 55 * Math.min(t, revealAt) + c * 47;
         const upright = Math.round(spin / 360) * 360;
@@ -68,12 +91,12 @@ const RoundView: React.FC<{i: number}> = ({i}) => {
         );
       })}
       {[3, 2, 1].map((s) => (
-        <Sequence key={s} from={Math.round((revealAt - s) * FPS)} durationInFrames={FPS}>
+        <Sequence key={s} from={Math.round(((revealAt - s) + lead) * FPS)} durationInFrames={FPS}>
           <Audio src={staticFile('sfx/pop.wav')} volume={0.5} />
         </Sequence>
       ))}
-      {mode === 'flash' && <Sequence from={Math.round(coverAt * FPS)}><Audio src={staticFile('sfx/swish.wav')} volume={0.6} /></Sequence>}
-      <Sequence from={Math.round(revealAt * FPS)}><Audio src={staticFile('sfx/reveal-soft.wav')} /></Sequence>
+      {mode === 'flash' && <Sequence from={Math.round((coverAt + lead) * FPS)}><Audio src={staticFile('sfx/swish.wav')} volume={0.6} /></Sequence>}
+      <Sequence from={Math.round((revealAt + lead) * FPS)}><Audio src={staticFile('sfx/reveal-soft.wav')} /></Sequence>
     </>
   );
 };

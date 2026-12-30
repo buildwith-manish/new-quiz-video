@@ -1,6 +1,8 @@
 export const FPS = 60;
 export const INTRO = 0.8;
 export const REVEAL = 2.8;
+/** Bonus rounds open with a rule card so viewers know the trick before the timer starts. */
+export const BONUS_CARD = 2.2;
 export const LEVELS = [
   {cols: 3, rows: 3, timer: 6},
   {cols: 4, rows: 3, timer: 6},
@@ -43,12 +45,12 @@ const puzzleRounds = (level: number): Round[] =>
 export const BONUS: Round[] = [
   {key: 'b1', label: 'Bonus 1', title: 'Find TWO odd ones', done: 'There they are!', bonus: true, n: 3, cols: 4, rows: 3, timer: 8, odd: [1, 10], mode: 'two'},
   {key: 'b2', label: 'Bonus 2', title: 'The tiles are spinning!', done: 'There it is!', bonus: true, n: 14, cols: 4, rows: 4, timer: 8, odd: [6], mode: 'rotate'},
-  {key: 'b3', label: 'Bonus 3', title: 'Look fast: 3 seconds!', done: 'There it is!', bonus: true, n: 27, cols: 4, rows: 4, timer: 7, odd: [9], mode: 'flash', flash: 3},
+  {key: 'b3', label: 'Bonus 3', title: 'Look fast: 3 seconds!', done: 'There it is!', bonus: true, n: 10, cols: 4, rows: 4, timer: 7, odd: [9], mode: 'flash', flash: 3},
   {key: 'b4', label: 'Bonus 4', title: 'One tile is mirrored', done: 'There it is!', bonus: true, n: 35, cols: 5, rows: 4, timer: 9, odd: [12], mode: 'mirror'},
   {key: 'b5', label: 'Bonus 5', title: 'The grid is moving!', done: 'There it is!', bonus: true, n: 28, cols: 5, rows: 4, timer: 10, odd: [7], mode: 'move'},
 ];
 
 export const ROUNDS: Round[] = [0, 1, 2, 3, 4].flatMap((l) => [...puzzleRounds(l), BONUS[l]]);
-export const roundFrames = (r: Round) => Math.round((INTRO + r.timer + REVEAL) * FPS);
+export const roundFrames = (r: Round) => Math.round(((r.bonus ? BONUS_CARD : 0) + INTRO + r.timer + REVEAL) * FPS);
 export const STARTS = ROUNDS.reduce<number[]>((a, r, i) => [...a, i ? a[i - 1] + roundFrames(ROUNDS[i - 1]) : 0], []);
 export const TOTAL = STARTS[ROUNDS.length - 1] + roundFrames(ROUNDS[ROUNDS.length - 1]);
