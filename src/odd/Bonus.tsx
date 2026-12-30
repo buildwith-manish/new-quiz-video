@@ -6,7 +6,7 @@ import {Round} from './data';
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (v: number) => (1 - Math.cos(Math.PI * clamp01(v))) / 2;
 const pic = (n: number) => staticFile(`odd-cut/${String(n).padStart(2, '0')}a.png`);
-const ring: React.CSSProperties = {border: `5px solid ${CYAN}`, boxShadow: `0 0 36px ${CYAN}`, background: '#17284f'};
+const ring: React.CSSProperties = {boxShadow: '0 18px 44px rgba(0,0,0,0.5)', background: '#17284f'};
 
 const Tile: React.FC<{n?: number; x: number; y: number; s: number; style?: React.CSSProperties}> = ({n, x, y, s, style}) => (
   <div style={{...glass(s * 0.2), position: 'absolute', left: x - s / 2, top: y - s / 2, width: s, height: s, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: s * 0.5, fontWeight: 800, color: CYAN, ...style}}>
@@ -80,7 +80,7 @@ export const BonusStage: React.FC<{r: Round; t: number; revealAt: number}> = ({r
       <>
         {lift[1] > 0.02 && <Img src={pic(21)} style={{position: 'absolute', left: x(at[1]) - 65, top: 420, width: 130, height: 130}} />}
         {[0, 1, 2].map((c) => (
-          <svg key={c} width={210} height={230} viewBox="0 0 210 230" style={{position: 'absolute', left: x(at[c]) - 105, top: 320 + arc[c] - 160 * lift[c], zIndex: arc[c] > 0 ? 2 : 1, filter: done && c === 1 ? `drop-shadow(0 0 20px ${CYAN})` : 'drop-shadow(0 14px 18px rgba(0,0,0,0.5))'}}>
+          <svg key={c} width={210} height={230} viewBox="0 0 210 230" style={{position: 'absolute', left: x(at[c]) - 105, top: 320 + arc[c] - 160 * lift[c], zIndex: arc[c] > 0 ? 2 : 1, filter: 'drop-shadow(0 14px 18px rgba(0,0,0,0.5))'}}>
             <path d="M48 12H162L198 218H12Z" fill="#FF4D5E" stroke="#fff" strokeWidth={8} strokeLinejoin="round" />
             <path d="M34 90H176M25 140H185" stroke="#fff" strokeOpacity={0.55} strokeWidth={10} />
           </svg>

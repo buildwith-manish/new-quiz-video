@@ -28,7 +28,7 @@ const RoundView: React.FC<{i: number}> = ({i}) => {
     const inK = pop(t + BONUS_CARD, 0, 0.5, 0.25);
     return (
       <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: clamp01(-t / 0.2)}}>
-        <div style={{...glass(48), width: 860, padding: '56px 40px', textAlign: 'center', transform: `scale(${0.85 + 0.15 * inK})`, opacity: clamp01(inK), border: `3px solid ${CYAN}`}}>
+        <div style={{...glass(48), width: 860, padding: '56px 40px', textAlign: 'center', transform: `scale(${0.85 + 0.15 * inK})`, opacity: clamp01(inK)}}>
           <div style={{fontSize: 40, fontWeight: 800, color: '#FFD23F', letterSpacing: 4}}>{r.label.toUpperCase()}</div>
           <div style={{fontSize: 60, fontWeight: 800, marginTop: 18}}>{r.title}</div>
           <div style={{fontSize: 30, marginTop: 20, color: CYAN}}>{r.rule}</div>
@@ -57,7 +57,7 @@ const RoundView: React.FC<{i: number}> = ({i}) => {
             left: x0 + col * (size + gap), top: y0 + row * (size + gap),
             transform: `scale(${scale})`, zIndex: isOdd ? 2 : 1,
             opacity: clamp01(enter) * (isOdd ? 1 : 1 - 0.72 * dim),
-            ...(isOdd && dim > 0 ? {border: `${5 * dim}px solid ${CYAN}`, boxShadow: `0 0 ${36 * dim}px ${CYAN}, 0 18px 44px rgba(0,0,0,0.5)`, background: '#17284f'} : {}),
+            ...(isOdd && dim > 0 ? {boxShadow: '0 18px 44px rgba(0,0,0,0.5)', background: '#17284f'} : {}),
           }}>
             <Img src={staticFile(`odd-cut/${id}${isOdd ? 'b' : 'a'}.png`)} style={{position: 'absolute', inset: '7%', width: '86%', height: '86%', objectFit: 'contain'}} />
           </div>
