@@ -3,6 +3,7 @@ export const INTRO = 0.8;
 export const REVEAL = 2.8;
 /** Bonus rounds open with a rule card so viewers know the trick before the timer starts. */
 export const BONUS_CARD = 2.2;
+export const HOOK = 5; // intro before puzzle 1, seconds
 export const LEVELS = [
   {cols: 3, rows: 3, timer: 6},
   {cols: 4, rows: 3, timer: 6},
@@ -51,5 +52,5 @@ export const BONUS: Round[] = [
 
 export const ROUNDS: Round[] = [0, 1, 2, 3, 4].flatMap((l) => [...puzzleRounds(l), BONUS[l]]);
 export const roundFrames = (r: Round) => Math.round(((r.bonus ? BONUS_CARD : 0) + INTRO + r.timer + REVEAL) * FPS);
-export const STARTS = ROUNDS.reduce<number[]>((a, r, i) => [...a, i ? a[i - 1] + roundFrames(ROUNDS[i - 1]) : 0], []);
+export const STARTS = ROUNDS.reduce<number[]>((a, r, i) => [...a, i ? a[i - 1] + roundFrames(ROUNDS[i - 1]) : Math.round(HOOK * FPS)], []);
 export const TOTAL = STARTS[ROUNDS.length - 1] + roundFrames(ROUNDS[ROUNDS.length - 1]);

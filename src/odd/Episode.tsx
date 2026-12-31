@@ -3,7 +3,8 @@ import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVide
 import {useKitFonts} from '../kit/tokens';
 import {Background, FONT, GOLD as CYAN, RED, glass, pop} from '../dontsay/ui';
 import {BonusStage, headlineFor} from './Bonus';
-import {BONUS_CARD, FPS, INTRO, ROUNDS, STARTS, roundFrames} from './data';
+import {Intro} from './Intro';
+import {BONUS_CARD, FPS, HOOK, INTRO, ROUNDS, STARTS, roundFrames} from './data';
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -33,7 +34,7 @@ const RoundView: React.FC<{i: number}> = ({i}) => {
           <div style={{fontSize: 60, fontWeight: 800, marginTop: 18}}>{r.title}</div>
           <div style={{fontSize: 30, marginTop: 20, color: CYAN}}>{r.rule}</div>
         </div>
-        <Audio src={staticFile('sfx/swish.wav')} volume={0.6} />
+        <Audio src={staticFile('sfx-odd/swish.wav')} volume={0.6} />
       </div>
     );
   }
@@ -65,10 +66,10 @@ const RoundView: React.FC<{i: number}> = ({i}) => {
       })}
       {[3, 2, 1].map((s) => (
         <Sequence key={s} from={Math.round(((revealAt - s) + lead) * FPS)} durationInFrames={FPS}>
-          <Audio src={staticFile('sfx/pop.wav')} volume={0.5} />
+          <Audio src={staticFile('sfx-odd/pop.wav')} volume={0.5} />
         </Sequence>
       ))}
-      <Sequence from={Math.round((revealAt + lead) * FPS)}><Audio src={staticFile('sfx/reveal-soft.wav')} /></Sequence>
+      <Sequence from={Math.round((revealAt + lead) * FPS)}><Audio src={staticFile('sfx-odd/reveal-soft.wav')} /></Sequence>
     </>
   );
 };
@@ -81,6 +82,9 @@ export const OddOneOut: React.FC = () => {
     <AbsoluteFill style={{background: '#060814'}}>
       <div style={{position: 'absolute', width: 1280, height: 720, transform: `scale(${width / 1280})`, transformOrigin: '0 0', overflow: 'hidden', color: '#fff', fontFamily: FONT}}>
         <Background t={t} accent={CYAN} frame={false} />
+        <Sequence durationInFrames={Math.round(HOOK * FPS)} layout="none">
+          <Intro t={t} length={HOOK} />
+        </Sequence>
         {ROUNDS.map((r, i) => (
           <Sequence key={r.key} from={STARTS[i]} durationInFrames={roundFrames(r)} layout="none">
             <RoundView i={i} />
