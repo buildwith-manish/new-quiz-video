@@ -6,7 +6,7 @@ import {QuizMatrixBadge} from '../quiz/components/hud';
 import {clamp01} from '../quiz/components/fx/rand';
 import {SfxTrack, type SfxEvent} from '../quiz/sound/SfxTrack';
 import {createQuizTheme} from '../quiz/theme';
-import {episode, FPS, scenes, type Scene} from './timeline';
+import {cuesFor, episode, FPS, HOOK, scenes, type Scene} from './timeline';
 
 export const CYAN = '#38E1FF';
 export const NAVY = '#0A1540';
@@ -94,9 +94,7 @@ const QuestionScene: React.FC<{s: Ask; t: number}> = ({s, t}) => {
   );
 };
 
-/** Intro: a practice round first (ask, count, trick), then the title and the stakes. Seconds. */
-const HOOK = {reveal: 4.6, title: 6.8};
-
+/** Intro: a practice round first (ask, count, trick), then the title and the stakes. Beats are in timeline.ts. */
 const Hook: React.FC<{t: number}> = ({t}) => {
   const since = t - HOOK.reveal;
   if (t < HOOK.title) {
@@ -169,7 +167,7 @@ const sfxFor = (s: Scene): SfxEvent[] => {
   if (s.kind !== 'question') return [{sfx: 'swoosh-soft', at: 0, volume: 0.5}];
   const out: SfxEvent[] = [{sfx: 'swoosh-soft', at: 0, volume: 0.45}];
   for (let left = 3; left >= 1; left--) out.push({sfx: left === 1 ? 'tick-urgent' : 'tick', at: s.revealAt - left, volume: 0.6});
-  out.push({sfx: 'reveal-soft', at: s.revealAt});
+  out.push({sfx: 'reveal-soft', at: s.revealAt, volume: 0.45});
   return out;
 };
 
@@ -201,6 +199,13 @@ export const Tricked: React.FC = () => {
           <SfxTrack events={sfxFor(x)} fps={FPS} />
         </Sequence>
       ))}
+      {scenes.map((x) =>
+        cuesFor(x).map((c) => (
+          <Sequence key={c.id} name={c.id} from={x.from + Math.round(c.at * FPS)} layout="none">
+            <Audio src={staticFile(`voiceover/${c.id}.mp3`)} />
+          </Sequence>
+        )),
+      )}
       {MUSIC && <Audio src={staticFile(MUSIC)} loop volume={0.18} />}
     </AbsoluteFill>
   );

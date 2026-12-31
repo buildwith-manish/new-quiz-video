@@ -1,5 +1,6 @@
 import {describe, expect, it} from 'vitest';
-import {episode, FPS, scenes, totalFrames} from './timeline';
+import fs from 'fs';
+import {clipSec, cuesFor, episode, FPS, scenes, totalFrames} from './timeline';
 
 const all = [...episode.levels.flatMap((l) => l.rounds), ...episode.bonus];
 
@@ -30,5 +31,21 @@ describe('Don’t Get Tricked', () => {
   it('has contiguous scenes', () => {
     scenes.slice(1).forEach((s, i) => expect(s.from).toBe(scenes[i].from + scenes[i].frames));
     console.log('length', (totalFrames / FPS / 60).toFixed(2), 'min', totalFrames, 'frames');
+  });
+  it('plays all 110 clips once, without overlap, inside their scenes, never over the countdown', () => {
+    const ids: string[] = [];
+    for (const s of scenes) {
+      let end = 0;
+      for (const c of cuesFor(s)) {
+        ids.push(c.id);
+        expect(fs.existsSync(`${process.cwd()}/public/voiceover/${c.id}.mp3`), c.id).toBe(true);
+        expect(c.at, c.id).toBeGreaterThanOrEqual(end);
+        end = c.at + clipSec[c.id];
+        if (s.kind === 'question' && /_(read|intro)$/.test(c.id)) expect(end, c.id).toBeLessThanOrEqual(s.timerAt);
+      }
+      expect(end * FPS).toBeLessThanOrEqual(s.frames);
+    }
+    expect(new Set(ids).size).toBe(110);
+    expect(ids).toHaveLength(110);
   });
 });
