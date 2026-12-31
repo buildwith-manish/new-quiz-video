@@ -1,0 +1,111 @@
+id,text
+hook,Forty-five puzzles. Spot every odd one!
+hook_alt1,Only sharp eyes get all forty-five.
+hook_alt2,One tile is lying. Find it.
+q01_read,Spot the odd apple!
+q01_reveal,Green! Easy start.
+q02_read,Check these cars.
+q02_reveal,No wheel! Going nowhere.
+q03_read,Cats next. Look closely.
+q03_reveal,Sleepy cat! Nap time.
+q04_read,One sun is different.
+q04_reveal,Sad sun! Cheer up.
+q05_read,Balloons up!
+q05_reveal,Orange! Stands right out.
+q06_read,Watch the fish.
+q06_reveal,"Wrong way! Turn around, buddy."
+q07_read,Look at these houses.
+q07_reveal,No door! How rude.
+q08_read,Ice cream time.
+q08_reveal,Extra scoop! Lucky you.
+q09_read,Last one of level one.
+q09_reveal,Flipped handle! Sneaky.
+b1_intro,Bonus round! Memorise these pictures.
+b1_ask,Which one vanished?
+b1_reveal,The house! Did you remember?
+l2_intro,Level two. More tiles. Stay sharp!
+q10_read,Check the cupcakes.
+q10_reveal,No cherry! Who ate it?
+q11_read,Look at every puppy.
+q11_reveal,No collar! Runaway pup.
+q12_read,"Robots, line up."
+q12_reveal,One antenna! Bad signal.
+q13_read,Watch those wings.
+q13_reveal,No white spots! Gone missing.
+q14_read,Pizza night!
+q14_reveal,Missing slice! Who took it?
+q15_read,Ready for launch?
+q15_reveal,No window! Enjoy the view.
+q16_read,Frogs now. Look sharp.
+q16_reveal,Tongue out! So cheeky.
+q17_read,Count the jewels.
+q17_reveal,Missing jewel! Call security.
+q18_read,Look beyond the wheels.
+q18_reveal,No seat! Ouch.
+b2_intro,Bonus round! Follow the star.
+b2_ask,"Which cup: one, two, three?"
+b2_reveal,Cup two! Good eyes.
+l3_intro,Level three. Sixteen tiles now.
+q19_read,Clocks. Check the time.
+q19_reveal,Wrong time! Running late.
+q20_read,Panda patrol.
+q20_reveal,A wink! Saw that.
+q21_read,Check every star point.
+q21_reveal,Blunt point! Still shining.
+q22_read,Who's the odd owl?
+q22_reveal,Long beak! Quite a nose.
+q23_read,Cookie check.
+q23_reveal,Extra chips! Yes please.
+q24_read,Teapots. Look carefully.
+q24_reveal,Short spout! Tiny pour.
+q25_read,Penguins on parade.
+q25_reveal,Different feet! Happy feet.
+q26_read,Keys next.
+q26_reveal,Extra tooth! Wrong lock.
+q27_read,Don't get pricked.
+q27_reveal,Low arm! Sharp eyes.
+b3_intro,Bonus round! Count only the bees.
+b3_ask,How many bees?
+b3_reveal,Seven! Buzzing brilliant.
+l4_intro,Level four. Twenty tiles. Focus!
+q28_read,Busy bees. Look close.
+q28_reveal,Missing stripe! Buzz off.
+q29_read,Look these lions over.
+q29_reveal,Fewer whiskers! Bad haircut.
+q30_read,Burgers. Stay focused.
+q30_reveal,Fewer seeds! Tiny detail.
+q31_read,Tune in to this.
+q31_reveal,Missing peg! Out of tune.
+q32_read,Slow down for turtles.
+q32_reveal,Golden patch! Very fancy.
+q33_read,Smile for the camera.
+q33_reveal,No flash! Too dark.
+q34_read,Now it gets tiny.
+q34_reveal,Fewer seeds! Brilliant spot.
+q35_read,Check every lace.
+q35_reveal,Different laces! So tricky.
+q36_read,Backpacks. Details matter.
+q36_reveal,No zip pull! Stuck shut.
+b4_intro,Bonus round! Find the only pair.
+b4_reveal,Two stars! Perfect match.
+l5_intro,Final level. Twenty-four tiles!
+q37_read,One snowman is different.
+q37_reveal,Missing button! Chilly.
+q38_read,Foxes. Trust nothing.
+q38_reveal,White ear tip! Very sly.
+q39_read,Every sprinkle counts.
+q39_reveal,Purple sprinkles! Tasty spot.
+q40_read,Koalas. Look very closely.
+q40_reveal,Small nose! Cute though.
+q41_read,Lamps next.
+q41_reveal,Tilted shade! Bit wonky.
+q42_read,Make a wish. Search.
+q42_reveal,Short candle! Burning fast.
+q43_read,All aboard!
+q43_reveal,Diamond window! Fancy ride.
+q44_read,Parrots. Check the feathers.
+q44_reveal,Red feather! What a catch.
+q45_read,Last puzzle. Make it count.
+q45_reveal,Bigger ear cup! You made it.
+b5_intro,Bonus round! Name this scrambled picture.
+b5_reveal,A parrot! Comment your score!

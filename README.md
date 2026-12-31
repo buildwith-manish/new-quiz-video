@@ -17,3 +17,8 @@
 - Bonus rounds (`BONUS` in `src/odd/data.ts`, games in `src/odd/Bonus.tsx`): what vanished, follow the cup, count the bees, find the only pair, scrambled picture.
 - Art: `python3 scripts/odd_art.py` draws every a/b pair (needs `cairosvg`), `python3 scripts/odd_prepare.py [n ...]` cuts the white backgrounds
   and checks each change is big enough for a phone, `python3 scripts/odd_contact.py [n ...]` writes contact sheets to `tmp/`.
+
+## Spot the Odd One Out: voiceover
+Lines live in `scripts/odd_voice_script.py`; `npm run voice:script` writes `public/voiceover-odd/lines.csv` (`id,text`) and `docs/odd-voiceover.txt` (with emotion tags).
+Put `clips.7z` (one file per id) in the repo root, then run `npm run voice:scan -- --unpack` and commit `public/voiceover-odd/` and `src/odd/voice.json`.
+Without `--unpack` it only re-measures the mp3s. The video times itself from the clip lengths; a missing clip is skipped.

@@ -4,7 +4,7 @@ import {useKitFonts} from '../kit/tokens';
 import {Background, FONT, GOLD as CYAN, RED, glass, pop} from '../dontsay/ui';
 import {BonusStage, headlineFor} from './Bonus';
 import {Intro} from './Intro';
-import {FPS, HOOK, INTRO, ROUNDS, STARTS, cardSec, roundFrames, voiceCues} from './data';
+import {FPS, HOOK, INTRO, ROUNDS, STARTS, cardSec, roundFrames, voiceCues, hasVoice} from './data';
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -84,7 +84,7 @@ export const OddOneOut: React.FC = () => {
         <Background t={t} accent={CYAN} frame={false} />
         <Sequence durationInFrames={Math.round(HOOK * FPS)} layout="none">
           <Intro t={t} length={HOOK} />
-          <Sequence from={Math.round(0.2 * FPS)} layout="none"><Audio src={staticFile('voiceover-odd/hook.mp3')} /></Sequence>
+          {hasVoice('hook') && <Sequence from={Math.round(0.2 * FPS)} layout="none"><Audio src={staticFile('voiceover-odd/hook.mp3')} /></Sequence>}
         </Sequence>
         {ROUNDS.map((r, i) => (
           <Sequence key={r.key} from={STARTS[i]} durationInFrames={roundFrames(r)} layout="none">

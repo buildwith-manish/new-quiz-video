@@ -4,6 +4,8 @@
   "private": true,
   "description": "Don't Say the Same as Me: 45 rounds + 5 bonus (Remotion)",
   "scripts": {
+    "voice:script": "python3 scripts/odd_voice_script.py",
+    "voice:scan": "node scripts/odd-voice-scan.mjs",
     "studio": "remotion studio src/index.ts",
     "typecheck": "tsc --noEmit",
     "test:unit": "vitest run --passWithNoTests",

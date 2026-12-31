@@ -54,14 +54,18 @@ export const BONUS: Round[] = [
 export const ROUNDS: Round[] = [0, 1, 2, 3, 4].flatMap((l) => [...puzzleRounds(l), BONUS[l]]);
 // Voice clips (public/voiceover-odd). A round only stretches when its line needs the room.
 const VOICE = voice as Record<string, number>;
+/** Clip length, or 0 when it has not been recorded: that line is skipped and the default timing stays. */
+const len = (id: string) => VOICE[id] ?? 0;
+export const hasVoice = (id: string) => id in VOICE;
 export const VOICE_REVEAL_DELAY = 0.3;
 const idOf = (r: Round) => (r.bonus ? r.key : `q${String(r.n).padStart(2, '0')}`);
-export const cardSec = (r: Round) => (r.bonus ? Math.max(BONUS_CARD, VOICE[`${r.key}_intro`] + 0.2) : 0);
-export const revealSec = (r: Round) => Math.max(REVEAL, VOICE_REVEAL_DELAY + VOICE[`${idOf(r)}_reveal`] + 0.15);
+export const cardSec = (r: Round) => (r.bonus ? Math.max(BONUS_CARD, len(`${r.key}_intro`) + 0.2) : 0);
+export const revealSec = (r: Round) => Math.max(REVEAL, VOICE_REVEAL_DELAY + len(`${idOf(r)}_reveal`) + 0.15);
 export const roundFrames = (r: Round) => Math.round((cardSec(r) + INTRO + r.timer + revealSec(r)) * FPS);
 
 /** Voice cues for one round, in seconds from the round's start. */
-export const voiceCues = (r: Round): {id: string; at: number}[] => {
+export const voiceCues = (r: Round) => allCues(r).filter((c) => hasVoice(c.id));
+const allCues = (r: Round): {id: string; at: number}[] => {
   const lead = cardSec(r);
   const reveal = {id: `${idOf(r)}_reveal`, at: lead + INTRO + r.timer + VOICE_REVEAL_DELAY};
   if (r.bonus) {
@@ -69,7 +73,7 @@ export const voiceCues = (r: Round): {id: string; at: number}[] => {
     return [{id: `${r.key}_intro`, at: 0.1}, ...(ask ? [{id: `${r.key}_ask`, at: lead + ask}] : []), reveal];
   }
   const level = r.n > 1 && (r.n - 1) % 9 === 0 ? `l${(r.n - 1) / 9 + 1}_intro` : null;
-  const readAt = level ? 0.1 + VOICE[level] + 0.1 : 0.15;
+  const readAt = level ? 0.1 + len(level) + 0.1 : 0.15;
   return [...(level ? [{id: level, at: 0.1}] : []), {id: `${idOf(r)}_read`, at: readAt}, reveal];
 };
 export const STARTS = ROUNDS.reduce<number[]>((a, r, i) => [...a, i ? a[i - 1] + roundFrames(ROUNDS[i - 1]) : Math.round(HOOK * FPS)], []);
