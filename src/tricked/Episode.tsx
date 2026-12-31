@@ -6,14 +6,13 @@ import {QuizMatrixBadge} from '../quiz/components/hud';
 import {clamp01} from '../quiz/components/fx/rand';
 import {SfxTrack, type SfxEvent} from '../quiz/sound/SfxTrack';
 import {createQuizTheme} from '../quiz/theme';
+import {musicVolume} from './music';
 import {cuesFor, episode, FPS, HOOK, scenes, type Scene} from './timeline';
 
 export const CYAN = '#38E1FF';
 export const NAVY = '#0A1540';
 const TRAP = '#FF5A6E';
 const INK = '#06102E';
-/** Music placeholder: put a NEW track in public/tricked/ and set e.g. 'tricked/music.mp3'. null = no music. */
-const MUSIC: string | null = null;
 
 const theme = createQuizTheme({variant: 'dontsay'});
 type Ask = Extract<Scene, {kind: 'question'}>;
@@ -206,7 +205,7 @@ export const Tricked: React.FC = () => {
           </Sequence>
         )),
       )}
-      {MUSIC && <Audio src={staticFile(MUSIC)} loop volume={0.18} />}
+      <Audio name="music" src={staticFile('tricked/music.mp3')} loop loopVolumeCurveBehavior="extend" volume={musicVolume} />
     </AbsoluteFill>
   );
 };
