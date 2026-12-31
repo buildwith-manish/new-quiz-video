@@ -12,7 +12,7 @@
       "Yogurt"
      ],
      "why": "The snack everyone reaches for.",
-     "ask": "Can you name something you keep in a fridge?"
+     "ask": "Raid the fridge. Name something!"
     },
     {
      "n": 2,
@@ -21,7 +21,7 @@
       "Tent"
      ],
      "why": "First thing on the packing list.",
-     "ask": "What is one thing you would take camping?"
+     "ask": "Going camping. Pack one thing!"
     },
     {
      "n": 3,
@@ -30,7 +30,7 @@
       "Butter"
      ],
      "why": "The classic spread.",
-     "ask": "What is something you can put on toast?"
+     "ask": "Toast is naked. Put something on it!"
     },
     {
      "n": 4,
@@ -39,7 +39,7 @@
       "Turtle"
      ],
      "why": "Slow, but it got you.",
-     "ask": "Can you name a reptile?"
+     "ask": "Name a reptile. Not your ex!"
     },
     {
      "n": 5,
@@ -48,7 +48,7 @@
       "Cashew"
      ],
      "why": "The creamy favourite.",
-     "ask": "Can you name a type of nut?"
+     "ask": "Go nuts. Name one!"
     },
     {
      "n": 6,
@@ -57,7 +57,7 @@
       "Painting"
      ],
      "why": "A very popular pick.",
-     "ask": "What is a popular hobby?"
+     "ask": "Name a hobby. Napping's taken!"
     },
     {
      "n": 7,
@@ -66,7 +66,7 @@
       "Sneakers"
      ],
      "why": "What most feet are wearing.",
-     "ask": "Can you name a type of shoe?"
+     "ask": "Shoe time. Name a type!"
     },
     {
      "n": 8,
@@ -75,7 +75,7 @@
       "Bench"
      ],
      "why": "Every park has one.",
-     "ask": "What is something you would find in a park?"
+     "ask": "In the park, you spot what?"
     },
     {
      "n": 9,
@@ -84,7 +84,7 @@
       "Rain"
      ],
      "why": "The first one many people think of.",
-     "ask": "Can you name a type of weather?"
+     "ask": "Weather report! Name one type."
     }
    ]
   },
@@ -103,7 +103,7 @@
       "glasses",
       "mask"
      ],
-     "ask": "What can you wear on your face, other than glasses or a mask?"
+     "ask": "On your face. No glasses, no mask!"
     },
     {
      "n": 11,
@@ -116,7 +116,7 @@
       "cake",
       "candles"
      ],
-     "ask": "What do you see at a birthday party, other than cake or candles?"
+     "ask": "Birthday item. Cake and candles ran away!"
     },
     {
      "n": 12,
@@ -129,7 +129,7 @@
       "lobster",
       "snail"
      ],
-     "ask": "Which sea creature has a shell, other than a lobster or a snail?"
+     "ask": "Shell squad. No lobster, no snail!"
     },
     {
      "n": 13,
@@ -142,7 +142,7 @@
       "microwave",
       "fridge"
      ],
-     "ask": "Can you name a kitchen appliance, other than a microwave or a fridge?"
+     "ask": "Kitchen appliance. Microwave and fridge quit!"
     },
     {
      "n": 14,
@@ -154,7 +154,7 @@
      "banned": [
       "park"
      ],
-     "ask": "Where do people hang out on the weekend, other than the park?"
+     "ask": "Weekend hangout. Park's closed!"
     },
     {
      "n": 15,
@@ -166,7 +166,7 @@
      "banned": [
       "spaghetti"
      ],
-     "ask": "Can you name a pasta shape, other than spaghetti?"
+     "ask": "Pasta shape. Spaghetti's on holiday!"
     },
     {
      "n": 16,
@@ -178,7 +178,7 @@
      "banned": [
       "dumbbells"
      ],
-     "ask": "What gym equipment can you name, other than dumbbells?"
+     "ask": "Gym equipment. Dumbbells are taken!"
     },
     {
      "n": 17,
@@ -190,7 +190,7 @@
      "banned": [
       "car"
      ],
-     "ask": "What might you find in a garage, other than a car?"
+     "ask": "Garage hunt. Forget the car!"
     },
     {
      "n": 18,
@@ -203,7 +203,7 @@
       "orange",
       "apple"
      ],
-     "ask": "Can you name a juice flavor, other than orange or apple?"
+     "ask": "Juice flavor. No orange, no apple!"
     }
    ]
   },
@@ -219,7 +219,7 @@
      ],
      "why": "Bath time counts.",
      "rule": "Not food",
-     "ask": "Can you name something yellow that is not food?"
+     "ask": "Something yellow. Don't eat it!"
     },
     {
      "n": 20,
@@ -229,7 +229,7 @@
      ],
      "why": "You rest your head on it.",
      "rule": "Not an animal",
-     "ask": "Can you name something soft that is not an animal?"
+     "ask": "Something soft. No animals!"
     },
     {
      "n": 21,
@@ -239,7 +239,7 @@
      ],
      "why": "All roads lead there.",
      "rule": "Not Paris or London",
-     "ask": "Which European capital comes to mind, other than Paris or London?"
+     "ask": "European capital. Skip Paris and London!"
     },
     {
      "n": 22,
@@ -249,7 +249,7 @@
      ],
      "why": "Nature’s barcode.",
      "rule": "Not a tiger",
-     "ask": "Can you name a striped animal that is not a tiger?"
+     "ask": "Striped animal. Tiger's on break!"
     },
     {
      "n": 23,
@@ -259,7 +259,7 @@
      ],
      "why": "No wings needed.",
      "rule": "Not alive",
-     "ask": "Can you name something that flies but is not alive?"
+     "ask": "It flies, but it's not alive!"
     },
     {
      "n": 24,
@@ -269,7 +269,7 @@
      ],
      "why": "The sandwich regular.",
      "rule": "Not mozzarella",
-     "ask": "Can you name a cheese, other than mozzarella?"
+     "ask": "Cheese, please. No mozzarella!"
     },
     {
      "n": 25,
@@ -279,7 +279,7 @@
      ],
      "why": "The waiting room classic.",
      "rule": "Not a book",
-     "ask": "What can you read that is not a book?"
+     "ask": "Something to read. No books!"
     },
     {
      "n": 26,
@@ -289,7 +289,7 @@
      ],
      "why": "Ding dong.",
      "rule": "Not a phone",
-     "ask": "What makes a ringing sound, other than a phone?"
+     "ask": "It rings. Not your phone!"
     },
     {
      "n": 27,
@@ -299,7 +299,7 @@
      ],
      "why": "Puppy’s biggest rival.",
      "rule": "Not a puppy",
-     "ask": "Can you name a baby animal, other than a puppy?"
+     "ask": "Baby animal. Puppies sit out!"
     }
    ]
   },
@@ -314,7 +314,7 @@
       "E"
      ],
      "why": "The most used letter in English.",
-     "ask": "Can you name a vowel?"
+     "ask": "A vowel. Easy... right?"
     },
     {
      "n": 29,
@@ -323,7 +323,7 @@
       "Dime"
      ],
      "why": "Small, but worth ten cents.",
-     "ask": "Can you name a US coin?"
+     "ask": "US coin. Empty those pockets!"
     },
     {
      "n": 30,
@@ -332,7 +332,7 @@
       "Sunset"
      ],
      "why": "The pretty one.",
-     "ask": "Can you name a time of day?"
+     "ask": "Time of day. Tick tock!"
     },
     {
      "n": 31,
@@ -341,7 +341,7 @@
       "Plus"
      ],
      "why": "The first one you learned.",
-     "ask": "Can you name a math symbol?"
+     "ask": "Math symbol. Don't panic!"
     },
     {
      "n": 32,
@@ -350,7 +350,7 @@
       "Oak"
      ],
      "why": "Big and famous.",
-     "ask": "Can you name a type of tree?"
+     "ask": "Name a tree. Branch out!"
     },
     {
      "n": 33,
@@ -359,7 +359,7 @@
       "Basil"
      ],
      "why": "Pizza’s best friend.",
-     "ask": "Can you name a herb?"
+     "ask": "Name an herb. Sniff first!"
     },
     {
      "n": 34,
@@ -368,7 +368,7 @@
       "Fork"
      ],
      "why": "Right there beside your plate.",
-     "ask": "Can you name an eating utensil?"
+     "ask": "Utensil time. Fingers don't count!"
     },
     {
      "n": 35,
@@ -377,7 +377,7 @@
       "Gold"
      ],
      "why": "Everyone aims for first.",
-     "ask": "Can you name an Olympic medal?"
+     "ask": "Olympic medal. Dream big!"
     },
     {
      "n": 36,
@@ -386,7 +386,7 @@
       "Green"
      ],
      "why": "Go!",
-     "ask": "Can you name a traffic light color?"
+     "ask": "Traffic light color. Hurry up!"
     }
    ]
   },
@@ -401,7 +401,7 @@
       "Waffles"
      ],
      "why": "Those squares hold the syrup.",
-     "ask": "Which would you pick, pancakes or waffles?"
+     "ask": "Pancakes or waffles? Choose wisely!"
     },
     {
      "n": 38,
@@ -410,7 +410,7 @@
       "Movies"
      ],
      "why": "Popcorn included.",
-     "ask": "Which would you choose, books or movies?"
+     "ask": "Books or movies? No judging!"
     },
     {
      "n": 39,
@@ -419,7 +419,7 @@
       "City"
      ],
      "why": "Bright lights win.",
-     "ask": "Where would you rather live, the city or the countryside?"
+     "ask": "City or countryside? Honk or moo!"
     },
     {
      "n": 40,
@@ -428,7 +428,7 @@
       "Cold"
      ],
      "why": "Stay cool.",
-     "ask": "Which do you prefer, hot or cold?"
+     "ask": "Hot or cold? Quick!"
     },
     {
      "n": 41,
@@ -437,7 +437,7 @@
       "Text"
      ],
      "why": "No small talk needed.",
-     "ask": "Would you rather call or text?"
+     "ask": "Call or text? Be honest!"
     },
     {
      "n": 42,
@@ -446,7 +446,7 @@
       "Train"
      ],
      "why": "Window seat, please.",
-     "ask": "How would you travel: by train, plane or car?"
+     "ask": "Train, plane or car? Hop in!"
     },
     {
      "n": 43,
@@ -455,7 +455,7 @@
       "Fall"
      ],
      "why": "Sweater season.",
-     "ask": "Which season do you like more, spring or fall?"
+     "ask": "Spring or fall? Flowers or leaves!"
     },
     {
      "n": 44,
@@ -464,7 +464,7 @@
       "Even"
      ],
      "why": "Nice and balanced.",
-     "ask": "Which do you pick, odd or even?"
+     "ask": "Odd or even? Don't overthink!"
     },
     {
      "n": 45,
@@ -473,7 +473,7 @@
       "Up"
      ],
      "why": "Only one way to go.",
-     "ask": "Which way do you choose, up or down?"
+     "ask": "Up or down? Last chance!"
     }
    ]
   }
@@ -489,7 +489,7 @@
    ],
    "score": "same",
    "why": "A roof comes first.",
-   "ask": "What is the first thing you would buy if you won the lottery?"
+   "ask": "You won the lottery! First buy?"
   },
   {
    "n": 2,
@@ -502,7 +502,7 @@
    ],
    "score": "different",
    "why": "The ones already on your phone.",
-   "ask": "Can you name an app on your phone?"
+   "ask": "Name a phone app. Put it down first!"
   },
   {
    "n": 3,
@@ -513,7 +513,7 @@
    ],
    "score": "different",
    "why": "The school trip favourite.",
-   "ask": "Can you name a place that starts with the letter M?"
+   "ask": "A place starting with M. Think!"
   },
   {
    "n": 4,
@@ -525,7 +525,7 @@
    ],
    "score": "different",
    "why": "The picnic basics.",
-   "ask": "What two things would you pack in a picnic basket?"
+   "ask": "Picnic basket. Pack two things!"
   },
   {
    "n": 5,
@@ -536,7 +536,7 @@
    ],
    "score": "same",
    "why": "Third time’s the charm.",
-   "ask": "Which door would you open: one, two, three or four?"
+   "ask": "Pick a door: 1, 2, 3 or 4!"
   }
  ],
  "ranks": [
