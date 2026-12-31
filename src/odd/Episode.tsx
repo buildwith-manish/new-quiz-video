@@ -4,14 +4,14 @@ import {useKitFonts} from '../kit/tokens';
 import {Background, FONT, GOLD as CYAN, RED, glass, pop} from '../dontsay/ui';
 import {BonusStage, headlineFor} from './Bonus';
 import {Intro} from './Intro';
-import {BONUS_CARD, FPS, HOOK, INTRO, ROUNDS, STARTS, roundFrames} from './data';
+import {FPS, HOOK, INTRO, ROUNDS, STARTS, cardSec, roundFrames, voiceCues} from './data';
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 const RoundView: React.FC<{i: number}> = ({i}) => {
   const frame = useCurrentFrame();
   const r = ROUNDS[i];
-  const lead = r.bonus ? BONUS_CARD : 0;
+  const lead = cardSec(r);
   const t = frame / FPS - lead;
   const {cols, rows, timer, odd} = r;
   const revealAt = INTRO + timer;
@@ -26,7 +26,7 @@ const RoundView: React.FC<{i: number}> = ({i}) => {
   const headline = headlineFor(r, t, revealAt);
   const pill: React.CSSProperties = {...glass(999), position: 'absolute', top: 24, height: 58, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700};
   if (t < 0) {
-    const inK = pop(t + BONUS_CARD, 0, 0.5, 0.25);
+    const inK = pop(t + lead, 0, 0.5, 0.25);
     return (
       <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: clamp01(-t / 0.2)}}>
         <div style={{...glass(48), width: 860, padding: '56px 40px', textAlign: 'center', transform: `scale(${0.85 + 0.15 * inK})`, opacity: clamp01(inK)}}>
@@ -69,7 +69,7 @@ const RoundView: React.FC<{i: number}> = ({i}) => {
           <Audio src={staticFile('sfx-odd/pop.wav')} volume={0.5} />
         </Sequence>
       ))}
-      <Sequence from={Math.round((revealAt + lead) * FPS)}><Audio src={staticFile('sfx-odd/reveal-soft.wav')} /></Sequence>
+      <Sequence from={Math.round((revealAt + lead) * FPS)}><Audio src={staticFile('sfx-odd/reveal-soft.wav')} volume={0.6} /></Sequence>
     </>
   );
 };
@@ -84,10 +84,16 @@ export const OddOneOut: React.FC = () => {
         <Background t={t} accent={CYAN} frame={false} />
         <Sequence durationInFrames={Math.round(HOOK * FPS)} layout="none">
           <Intro t={t} length={HOOK} />
+          <Sequence from={Math.round(0.2 * FPS)} layout="none"><Audio src={staticFile('voiceover-odd/hook.mp3')} /></Sequence>
         </Sequence>
         {ROUNDS.map((r, i) => (
           <Sequence key={r.key} from={STARTS[i]} durationInFrames={roundFrames(r)} layout="none">
             <RoundView i={i} />
+            {voiceCues(r).map((c) => (
+              <Sequence key={c.id} from={Math.round(c.at * FPS)} layout="none">
+                <Audio src={staticFile(`voiceover-odd/${c.id}.mp3`)} />
+              </Sequence>
+            ))}
           </Sequence>
         ))}
       </div>

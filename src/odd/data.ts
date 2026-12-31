@@ -1,3 +1,4 @@
+import voice from './voice.json';
 export const FPS = 60;
 export const INTRO = 0.8;
 export const REVEAL = 2.8;
@@ -51,6 +52,25 @@ export const BONUS: Round[] = [
 ];
 
 export const ROUNDS: Round[] = [0, 1, 2, 3, 4].flatMap((l) => [...puzzleRounds(l), BONUS[l]]);
-export const roundFrames = (r: Round) => Math.round(((r.bonus ? BONUS_CARD : 0) + INTRO + r.timer + REVEAL) * FPS);
+// Voice clips (public/voiceover-odd). A round only stretches when its line needs the room.
+const VOICE = voice as Record<string, number>;
+export const VOICE_REVEAL_DELAY = 0.3;
+const idOf = (r: Round) => (r.bonus ? r.key : `q${String(r.n).padStart(2, '0')}`);
+export const cardSec = (r: Round) => (r.bonus ? Math.max(BONUS_CARD, VOICE[`${r.key}_intro`] + 0.2) : 0);
+export const revealSec = (r: Round) => Math.max(REVEAL, VOICE_REVEAL_DELAY + VOICE[`${idOf(r)}_reveal`] + 0.15);
+export const roundFrames = (r: Round) => Math.round((cardSec(r) + INTRO + r.timer + revealSec(r)) * FPS);
+
+/** Voice cues for one round, in seconds from the round's start. */
+export const voiceCues = (r: Round): {id: string; at: number}[] => {
+  const lead = cardSec(r);
+  const reveal = {id: `${idOf(r)}_reveal`, at: lead + INTRO + r.timer + VOICE_REVEAL_DELAY};
+  if (r.bonus) {
+    const ask = ({vanish: 5.8, cups: 8.2, count: 9} as Record<string, number>)[r.mode as string];
+    return [{id: `${r.key}_intro`, at: 0.1}, ...(ask ? [{id: `${r.key}_ask`, at: lead + ask}] : []), reveal];
+  }
+  const level = r.n > 1 && (r.n - 1) % 9 === 0 ? `l${(r.n - 1) / 9 + 1}_intro` : null;
+  const readAt = level ? 0.1 + VOICE[level] + 0.1 : 0.15;
+  return [...(level ? [{id: level, at: 0.1}] : []), {id: `${idOf(r)}_read`, at: readAt}, reveal];
+};
 export const STARTS = ROUNDS.reduce<number[]>((a, r, i) => [...a, i ? a[i - 1] + roundFrames(ROUNDS[i - 1]) : Math.round(HOOK * FPS)], []);
 export const TOTAL = STARTS[ROUNDS.length - 1] + roundFrames(ROUNDS[ROUNDS.length - 1]);
