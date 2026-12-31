@@ -9,7 +9,8 @@
     "studio": "remotion studio src/index.ts",
     "typecheck": "tsc --noEmit",
     "test:unit": "vitest run --passWithNoTests",
-    "render": "remotion render src/index.ts DontSay out/dontsay.mp4"
+    "render": "remotion render src/index.ts DontSay out/dontsay.mp4",
+    "voice": "node scripts/odd-voice-scan.mjs --unpack"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",

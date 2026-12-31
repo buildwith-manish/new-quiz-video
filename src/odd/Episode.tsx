@@ -74,7 +74,7 @@ const RoundView: React.FC<{i: number}> = ({i}) => {
   );
 };
 
-export const OddOneOut: React.FC = () => {
+export const OddOneOut: React.FC<{voice?: boolean}> = ({voice = true}) => {
   useKitFonts();
   const t = useCurrentFrame() / FPS;
   const {width} = useVideoConfig();
@@ -84,12 +84,12 @@ export const OddOneOut: React.FC = () => {
         <Background t={t} accent={CYAN} frame={false} />
         <Sequence durationInFrames={Math.round(HOOK * FPS)} layout="none">
           <Intro t={t} length={HOOK} />
-          {hasVoice('hook') && <Sequence from={Math.round(0.2 * FPS)} layout="none"><Audio src={staticFile('voiceover-odd/hook.mp3')} /></Sequence>}
+          {voice && hasVoice('hook') && <Sequence from={Math.round(0.2 * FPS)} layout="none"><Audio src={staticFile('voiceover-odd/hook.mp3')} /></Sequence>}
         </Sequence>
         {ROUNDS.map((r, i) => (
           <Sequence key={r.key} from={STARTS[i]} durationInFrames={roundFrames(r)} layout="none">
             <RoundView i={i} />
-            {voiceCues(r).map((c) => (
+            {voice && voiceCues(r).map((c) => (
               <Sequence key={c.id} from={Math.round(c.at * FPS)} layout="none">
                 <Audio src={staticFile(`voiceover-odd/${c.id}.mp3`)} />
               </Sequence>
