@@ -1,7 +1,7 @@
 # YouTube metadata: Spot the Odd One Out
 
 ## Title
-Spot the Odd One Out 👀 45 Puzzles + 5 Bonus Games | Easy to Hard
+Only Sharp Eyes Find All 45! 👀 Spot the Odd One Out
 
 ## Description
 How sharp are your eyes? Find the one picture that’s different before the timer runs out! 👀
