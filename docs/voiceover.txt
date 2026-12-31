@@ -1,0 +1,110 @@
+[excited] Quick test. Name a color!
+[excited] Blue! [teasing] Gotcha.
+[confident] Don't Get Tricked! I picked. You dodge. Go!
+[cheerful] Level one. Warm up!
+[cheerful] Raid the fridge. Name something!
+[excited] Yogurt! [playful] Gotcha.
+[cheerful] Going camping. Pack one thing!
+[excited] Tent! [playful] Pitched and tricked.
+[cheerful] Toast is naked. Put something on it!
+[excited] Butter! [playful] Smooth move.
+[cheerful] Name a reptile. Not your ex!
+[excited] Turtle! [playful] Snapped you.
+[cheerful] Go nuts. Name one!
+[excited] Cashew! [playful] Cracked it.
+[cheerful] Name a hobby. Napping's taken!
+[excited] Painting! [playful] Framed.
+[cheerful] Shoe time. Name a type!
+[excited] Sneakers! [playful] Snuck up.
+[cheerful] In the park, you spot what?
+[excited] Bench! [playful] Sit down.
+[cheerful] Weather report! Name one type.
+[excited] Rain! [playful] Soaked.
+[excited] Bonus! You won the lottery! First buy?
+[excited] House! [playful] Match me!
+[confident] Level two. Banned!
+[confident] On your face. No glasses, no mask!
+[excited] Sunglasses! [playful] Sneaky.
+[confident] Birthday item. Cake and candles ran away!
+[excited] Balloon! [playful] Pop!
+[confident] Shell squad. No lobster, no snail!
+[excited] Crab! [playful] Pinched.
+[confident] Kitchen appliance. Microwave and fridge quit!
+[excited] Blender! [playful] Blitzed.
+[confident] Weekend hangout. Park's closed!
+[excited] Mall! [playful] Sold.
+[confident] Pasta shape. Spaghetti's on holiday!
+[excited] Penne! [playful] Tubed.
+[confident] Gym equipment. Dumbbells are taken!
+[excited] Treadmill! [playful] Keep running.
+[confident] Garage hunt. Forget the car!
+[excited] Ladder! [playful] Climbed it.
+[confident] Juice flavor. No orange, no apple!
+[excited] Pineapple! [playful] Juiced.
+[excited] Bonus! Name a phone app. Put it down first!
+[excited] Camera, Clock, Maps! [playful] Survive that.
+[curious] Level three. Filters!
+[curious] Something yellow. Don't eat it!
+[excited] Rubber duck! [playful] Squeak.
+[curious] Something soft. No animals!
+[excited] Pillow! [playful] Flattened.
+[curious] European capital. Skip Paris and London!
+[excited] Rome! [playful] Conquered.
+[curious] Striped animal. Tiger's on break!
+[excited] Zebra! [playful] Crossed.
+[curious] It flies, but it's not alive!
+[excited] Kite! [playful] Snagged.
+[curious] Cheese, please. No mozzarella!
+[excited] Cheddar! [playful] Grated.
+[curious] Something to read. No books!
+[excited] Magazine! [playful] Page turned.
+[curious] It rings. Not your phone!
+[excited] Doorbell! [playful] Buzzed.
+[curious] Baby animal. Puppies sit out!
+[excited] Kitten! [playful] Clawed.
+[excited] Bonus! A place starting with M. Think!
+[excited] Museum! [playful] Dodged?
+[excited] Level four. Speed run!
+[excited] A vowel. Easy... right?
+[excited] E! [playful] Easy.
+[excited] US coin. Empty those pockets!
+[excited] Dime! [playful] Cha-ching.
+[excited] Time of day. Tick tock!
+[excited] Sunset! [playful] Lights out.
+[excited] Math symbol. Don't panic!
+[excited] Plus! [playful] One up.
+[excited] Name a tree. Branch out!
+[excited] Oak! [playful] Rooted.
+[excited] Name an herb. Sniff first!
+[excited] Basil! [playful] Picked.
+[excited] Utensil time. Fingers don't count!
+[excited] Fork! [playful] Stabbed it.
+[excited] Olympic medal. Dream big!
+[excited] Gold! [playful] Mine.
+[excited] Traffic light color. Hurry up!
+[excited] Green! [playful] Gone.
+[excited] Bonus! Picnic basket. Pack two things!
+[excited] Sandwich, Blanket! [playful] Double trap.
+[dramatic] Level five. Final boss!
+[dramatic] Pancakes or waffles? Choose wisely!
+[excited] Waffles! [playful] Squared.
+[dramatic] Books or movies? No judging!
+[excited] Movies! [playful] Action.
+[dramatic] City or countryside? Honk or moo!
+[excited] City! [playful] Honk.
+[dramatic] Hot or cold? Quick!
+[excited] Cold! [playful] Brr.
+[dramatic] Call or text? Be honest!
+[excited] Text! [playful] Sent.
+[dramatic] Train, plane or car? Hop in!
+[excited] Train! [playful] All aboard.
+[dramatic] Spring or fall? Flowers or leaves!
+[excited] Fall! [playful] Dropped.
+[dramatic] Odd or even? Don't overthink!
+[excited] Even! [playful] Split it.
+[dramatic] Up or down? Last chance!
+[excited] Up! [playful] Peak.
+[excited] Bonus! Pick a door: 1, 2, 3 or 4!
+[excited] Door 3! [playful] Match me?
+[warm] Score time! Forty-eight or more? Untrickable.
+[cheerful] Comment your score and rank!

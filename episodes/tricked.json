@@ -12,7 +12,8 @@
       "Yogurt"
      ],
      "why": "The snack everyone reaches for.",
-     "ask": "Raid the fridge. Name something!"
+     "ask": "Raid the fridge. Name something!",
+     "say": "Gotcha."
     },
     {
      "n": 2,
@@ -21,7 +22,8 @@
       "Tent"
      ],
      "why": "First thing on the packing list.",
-     "ask": "Going camping. Pack one thing!"
+     "ask": "Going camping. Pack one thing!",
+     "say": "Pitched and tricked."
     },
     {
      "n": 3,
@@ -30,7 +32,8 @@
       "Butter"
      ],
      "why": "The classic spread.",
-     "ask": "Toast is naked. Put something on it!"
+     "ask": "Toast is naked. Put something on it!",
+     "say": "Smooth move."
     },
     {
      "n": 4,
@@ -39,7 +42,8 @@
       "Turtle"
      ],
      "why": "Slow, but it got you.",
-     "ask": "Name a reptile. Not your ex!"
+     "ask": "Name a reptile. Not your ex!",
+     "say": "Snapped you."
     },
     {
      "n": 5,
@@ -48,7 +52,8 @@
       "Cashew"
      ],
      "why": "The creamy favourite.",
-     "ask": "Go nuts. Name one!"
+     "ask": "Go nuts. Name one!",
+     "say": "Cracked it."
     },
     {
      "n": 6,
@@ -57,7 +62,8 @@
       "Painting"
      ],
      "why": "A very popular pick.",
-     "ask": "Name a hobby. Napping's taken!"
+     "ask": "Name a hobby. Napping's taken!",
+     "say": "Framed."
     },
     {
      "n": 7,
@@ -66,7 +72,8 @@
       "Sneakers"
      ],
      "why": "What most feet are wearing.",
-     "ask": "Shoe time. Name a type!"
+     "ask": "Shoe time. Name a type!",
+     "say": "Snuck up."
     },
     {
      "n": 8,
@@ -75,7 +82,8 @@
       "Bench"
      ],
      "why": "Every park has one.",
-     "ask": "In the park, you spot what?"
+     "ask": "In the park, you spot what?",
+     "say": "Sit down."
     },
     {
      "n": 9,
@@ -84,7 +92,8 @@
       "Rain"
      ],
      "why": "The first one many people think of.",
-     "ask": "Weather report! Name one type."
+     "ask": "Weather report! Name one type.",
+     "say": "Soaked."
     }
    ]
   },
@@ -103,7 +112,8 @@
       "glasses",
       "mask"
      ],
-     "ask": "On your face. No glasses, no mask!"
+     "ask": "On your face. No glasses, no mask!",
+     "say": "Sneaky."
     },
     {
      "n": 11,
@@ -116,7 +126,8 @@
       "cake",
       "candles"
      ],
-     "ask": "Birthday item. Cake and candles ran away!"
+     "ask": "Birthday item. Cake and candles ran away!",
+     "say": "Pop!"
     },
     {
      "n": 12,
@@ -129,7 +140,8 @@
       "lobster",
       "snail"
      ],
-     "ask": "Shell squad. No lobster, no snail!"
+     "ask": "Shell squad. No lobster, no snail!",
+     "say": "Pinched."
     },
     {
      "n": 13,
@@ -142,7 +154,8 @@
       "microwave",
       "fridge"
      ],
-     "ask": "Kitchen appliance. Microwave and fridge quit!"
+     "ask": "Kitchen appliance. Microwave and fridge quit!",
+     "say": "Blitzed."
     },
     {
      "n": 14,
@@ -154,7 +167,8 @@
      "banned": [
       "park"
      ],
-     "ask": "Weekend hangout. Park's closed!"
+     "ask": "Weekend hangout. Park's closed!",
+     "say": "Sold."
     },
     {
      "n": 15,
@@ -166,7 +180,8 @@
      "banned": [
       "spaghetti"
      ],
-     "ask": "Pasta shape. Spaghetti's on holiday!"
+     "ask": "Pasta shape. Spaghetti's on holiday!",
+     "say": "Tubed."
     },
     {
      "n": 16,
@@ -178,7 +193,8 @@
      "banned": [
       "dumbbells"
      ],
-     "ask": "Gym equipment. Dumbbells are taken!"
+     "ask": "Gym equipment. Dumbbells are taken!",
+     "say": "Keep running."
     },
     {
      "n": 17,
@@ -190,7 +206,8 @@
      "banned": [
       "car"
      ],
-     "ask": "Garage hunt. Forget the car!"
+     "ask": "Garage hunt. Forget the car!",
+     "say": "Climbed it."
     },
     {
      "n": 18,
@@ -203,7 +220,8 @@
       "orange",
       "apple"
      ],
-     "ask": "Juice flavor. No orange, no apple!"
+     "ask": "Juice flavor. No orange, no apple!",
+     "say": "Juiced."
     }
    ]
   },
@@ -219,7 +237,8 @@
      ],
      "why": "Bath time counts.",
      "rule": "Not food",
-     "ask": "Something yellow. Don't eat it!"
+     "ask": "Something yellow. Don't eat it!",
+     "say": "Squeak."
     },
     {
      "n": 20,
@@ -229,7 +248,8 @@
      ],
      "why": "You rest your head on it.",
      "rule": "Not an animal",
-     "ask": "Something soft. No animals!"
+     "ask": "Something soft. No animals!",
+     "say": "Flattened."
     },
     {
      "n": 21,
@@ -239,7 +259,8 @@
      ],
      "why": "All roads lead there.",
      "rule": "Not Paris or London",
-     "ask": "European capital. Skip Paris and London!"
+     "ask": "European capital. Skip Paris and London!",
+     "say": "Conquered."
     },
     {
      "n": 22,
@@ -249,7 +270,8 @@
      ],
      "why": "Nature’s barcode.",
      "rule": "Not a tiger",
-     "ask": "Striped animal. Tiger's on break!"
+     "ask": "Striped animal. Tiger's on break!",
+     "say": "Crossed."
     },
     {
      "n": 23,
@@ -259,7 +281,8 @@
      ],
      "why": "No wings needed.",
      "rule": "Not alive",
-     "ask": "It flies, but it's not alive!"
+     "ask": "It flies, but it's not alive!",
+     "say": "Snagged."
     },
     {
      "n": 24,
@@ -269,7 +292,8 @@
      ],
      "why": "The sandwich regular.",
      "rule": "Not mozzarella",
-     "ask": "Cheese, please. No mozzarella!"
+     "ask": "Cheese, please. No mozzarella!",
+     "say": "Grated."
     },
     {
      "n": 25,
@@ -279,7 +303,8 @@
      ],
      "why": "The waiting room classic.",
      "rule": "Not a book",
-     "ask": "Something to read. No books!"
+     "ask": "Something to read. No books!",
+     "say": "Page turned."
     },
     {
      "n": 26,
@@ -289,7 +314,8 @@
      ],
      "why": "Ding dong.",
      "rule": "Not a phone",
-     "ask": "It rings. Not your phone!"
+     "ask": "It rings. Not your phone!",
+     "say": "Buzzed."
     },
     {
      "n": 27,
@@ -299,7 +325,8 @@
      ],
      "why": "Puppy’s biggest rival.",
      "rule": "Not a puppy",
-     "ask": "Baby animal. Puppies sit out!"
+     "ask": "Baby animal. Puppies sit out!",
+     "say": "Clawed."
     }
    ]
   },
@@ -314,7 +341,8 @@
       "E"
      ],
      "why": "The most used letter in English.",
-     "ask": "A vowel. Easy... right?"
+     "ask": "A vowel. Easy... right?",
+     "say": "Easy."
     },
     {
      "n": 29,
@@ -323,7 +351,8 @@
       "Dime"
      ],
      "why": "Small, but worth ten cents.",
-     "ask": "US coin. Empty those pockets!"
+     "ask": "US coin. Empty those pockets!",
+     "say": "Cha-ching."
     },
     {
      "n": 30,
@@ -332,7 +361,8 @@
       "Sunset"
      ],
      "why": "The pretty one.",
-     "ask": "Time of day. Tick tock!"
+     "ask": "Time of day. Tick tock!",
+     "say": "Lights out."
     },
     {
      "n": 31,
@@ -341,7 +371,8 @@
       "Plus"
      ],
      "why": "The first one you learned.",
-     "ask": "Math symbol. Don't panic!"
+     "ask": "Math symbol. Don't panic!",
+     "say": "One up."
     },
     {
      "n": 32,
@@ -350,7 +381,8 @@
       "Oak"
      ],
      "why": "Big and famous.",
-     "ask": "Name a tree. Branch out!"
+     "ask": "Name a tree. Branch out!",
+     "say": "Rooted."
     },
     {
      "n": 33,
@@ -359,7 +391,8 @@
       "Basil"
      ],
      "why": "Pizza’s best friend.",
-     "ask": "Name an herb. Sniff first!"
+     "ask": "Name an herb. Sniff first!",
+     "say": "Picked."
     },
     {
      "n": 34,
@@ -368,7 +401,8 @@
       "Fork"
      ],
      "why": "Right there beside your plate.",
-     "ask": "Utensil time. Fingers don't count!"
+     "ask": "Utensil time. Fingers don't count!",
+     "say": "Stabbed it."
     },
     {
      "n": 35,
@@ -377,7 +411,8 @@
       "Gold"
      ],
      "why": "Everyone aims for first.",
-     "ask": "Olympic medal. Dream big!"
+     "ask": "Olympic medal. Dream big!",
+     "say": "Mine."
     },
     {
      "n": 36,
@@ -386,7 +421,8 @@
       "Green"
      ],
      "why": "Go!",
-     "ask": "Traffic light color. Hurry up!"
+     "ask": "Traffic light color. Hurry up!",
+     "say": "Gone."
     }
    ]
   },
@@ -401,7 +437,8 @@
       "Waffles"
      ],
      "why": "Those squares hold the syrup.",
-     "ask": "Pancakes or waffles? Choose wisely!"
+     "ask": "Pancakes or waffles? Choose wisely!",
+     "say": "Squared."
     },
     {
      "n": 38,
@@ -410,7 +447,8 @@
       "Movies"
      ],
      "why": "Popcorn included.",
-     "ask": "Books or movies? No judging!"
+     "ask": "Books or movies? No judging!",
+     "say": "Action."
     },
     {
      "n": 39,
@@ -419,7 +457,8 @@
       "City"
      ],
      "why": "Bright lights win.",
-     "ask": "City or countryside? Honk or moo!"
+     "ask": "City or countryside? Honk or moo!",
+     "say": "Honk."
     },
     {
      "n": 40,
@@ -428,7 +467,8 @@
       "Cold"
      ],
      "why": "Stay cool.",
-     "ask": "Hot or cold? Quick!"
+     "ask": "Hot or cold? Quick!",
+     "say": "Brr."
     },
     {
      "n": 41,
@@ -437,7 +477,8 @@
       "Text"
      ],
      "why": "No small talk needed.",
-     "ask": "Call or text? Be honest!"
+     "ask": "Call or text? Be honest!",
+     "say": "Sent."
     },
     {
      "n": 42,
@@ -446,7 +487,8 @@
       "Train"
      ],
      "why": "Window seat, please.",
-     "ask": "Train, plane or car? Hop in!"
+     "ask": "Train, plane or car? Hop in!",
+     "say": "All aboard."
     },
     {
      "n": 43,
@@ -455,7 +497,8 @@
       "Fall"
      ],
      "why": "Sweater season.",
-     "ask": "Spring or fall? Flowers or leaves!"
+     "ask": "Spring or fall? Flowers or leaves!",
+     "say": "Dropped."
     },
     {
      "n": 44,
@@ -464,7 +507,8 @@
       "Even"
      ],
      "why": "Nice and balanced.",
-     "ask": "Odd or even? Don't overthink!"
+     "ask": "Odd or even? Don't overthink!",
+     "say": "Split it."
     },
     {
      "n": 45,
@@ -473,7 +517,8 @@
       "Up"
      ],
      "why": "Only one way to go.",
-     "ask": "Up or down? Last chance!"
+     "ask": "Up or down? Last chance!",
+     "say": "Peak."
     }
    ]
   }
@@ -489,7 +534,8 @@
    ],
    "score": "same",
    "why": "A roof comes first.",
-   "ask": "You won the lottery! First buy?"
+   "ask": "Bonus! You won the lottery! First buy?",
+   "say": "Match me!"
   },
   {
    "n": 2,
@@ -502,7 +548,8 @@
    ],
    "score": "different",
    "why": "The ones already on your phone.",
-   "ask": "Name a phone app. Put it down first!"
+   "ask": "Bonus! Name a phone app. Put it down first!",
+   "say": "Survive that."
   },
   {
    "n": 3,
@@ -513,7 +560,8 @@
    ],
    "score": "different",
    "why": "The school trip favourite.",
-   "ask": "A place starting with M. Think!"
+   "ask": "Bonus! A place starting with M. Think!",
+   "say": "Dodged?"
   },
   {
    "n": 4,
@@ -525,7 +573,8 @@
    ],
    "score": "different",
    "why": "The picnic basics.",
-   "ask": "Picnic basket. Pack two things!"
+   "ask": "Bonus! Picnic basket. Pack two things!",
+   "say": "Double trap."
   },
   {
    "n": 5,
@@ -536,7 +585,8 @@
    ],
    "score": "same",
    "why": "Third time’s the charm.",
-   "ask": "Pick a door: 1, 2, 3 or 4!"
+   "ask": "Bonus! Pick a door: 1, 2, 3 or 4!",
+   "say": "Match me?"
   }
  ],
  "ranks": [

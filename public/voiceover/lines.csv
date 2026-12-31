@@ -1,0 +1,111 @@
+id,text
+hook,Quick test. Name a color!
+hook_reveal,Blue! Gotcha.
+hook_title,Don't Get Tricked! I picked. You dodge. Go!
+l1_intro,Level one. Warm up!
+q01_read,Raid the fridge. Name something!
+q01_reveal,Yogurt! Gotcha.
+q02_read,Going camping. Pack one thing!
+q02_reveal,Tent! Pitched and tricked.
+q03_read,Toast is naked. Put something on it!
+q03_reveal,Butter! Smooth move.
+q04_read,Name a reptile. Not your ex!
+q04_reveal,Turtle! Snapped you.
+q05_read,Go nuts. Name one!
+q05_reveal,Cashew! Cracked it.
+q06_read,Name a hobby. Napping's taken!
+q06_reveal,Painting! Framed.
+q07_read,Shoe time. Name a type!
+q07_reveal,Sneakers! Snuck up.
+q08_read,"In the park, you spot what?"
+q08_reveal,Bench! Sit down.
+q09_read,Weather report! Name one type.
+q09_reveal,Rain! Soaked.
+b1_intro,Bonus! You won the lottery! First buy?
+b1_reveal,House! Match me!
+l2_intro,Level two. Banned!
+q10_read,"On your face. No glasses, no mask!"
+q10_reveal,Sunglasses! Sneaky.
+q11_read,Birthday item. Cake and candles ran away!
+q11_reveal,Balloon! Pop!
+q12_read,"Shell squad. No lobster, no snail!"
+q12_reveal,Crab! Pinched.
+q13_read,Kitchen appliance. Microwave and fridge quit!
+q13_reveal,Blender! Blitzed.
+q14_read,Weekend hangout. Park's closed!
+q14_reveal,Mall! Sold.
+q15_read,Pasta shape. Spaghetti's on holiday!
+q15_reveal,Penne! Tubed.
+q16_read,Gym equipment. Dumbbells are taken!
+q16_reveal,Treadmill! Keep running.
+q17_read,Garage hunt. Forget the car!
+q17_reveal,Ladder! Climbed it.
+q18_read,"Juice flavor. No orange, no apple!"
+q18_reveal,Pineapple! Juiced.
+b2_intro,Bonus! Name a phone app. Put it down first!
+b2_reveal,"Camera, Clock, Maps! Survive that."
+l3_intro,Level three. Filters!
+q19_read,Something yellow. Don't eat it!
+q19_reveal,Rubber duck! Squeak.
+q20_read,Something soft. No animals!
+q20_reveal,Pillow! Flattened.
+q21_read,European capital. Skip Paris and London!
+q21_reveal,Rome! Conquered.
+q22_read,Striped animal. Tiger's on break!
+q22_reveal,Zebra! Crossed.
+q23_read,"It flies, but it's not alive!"
+q23_reveal,Kite! Snagged.
+q24_read,"Cheese, please. No mozzarella!"
+q24_reveal,Cheddar! Grated.
+q25_read,Something to read. No books!
+q25_reveal,Magazine! Page turned.
+q26_read,It rings. Not your phone!
+q26_reveal,Doorbell! Buzzed.
+q27_read,Baby animal. Puppies sit out!
+q27_reveal,Kitten! Clawed.
+b3_intro,Bonus! A place starting with M. Think!
+b3_reveal,Museum! Dodged?
+l4_intro,Level four. Speed run!
+q28_read,A vowel. Easy... right?
+q28_reveal,E! Easy.
+q29_read,US coin. Empty those pockets!
+q29_reveal,Dime! Cha-ching.
+q30_read,Time of day. Tick tock!
+q30_reveal,Sunset! Lights out.
+q31_read,Math symbol. Don't panic!
+q31_reveal,Plus! One up.
+q32_read,Name a tree. Branch out!
+q32_reveal,Oak! Rooted.
+q33_read,Name an herb. Sniff first!
+q33_reveal,Basil! Picked.
+q34_read,Utensil time. Fingers don't count!
+q34_reveal,Fork! Stabbed it.
+q35_read,Olympic medal. Dream big!
+q35_reveal,Gold! Mine.
+q36_read,Traffic light color. Hurry up!
+q36_reveal,Green! Gone.
+b4_intro,Bonus! Picnic basket. Pack two things!
+b4_reveal,"Sandwich, Blanket! Double trap."
+l5_intro,Level five. Final boss!
+q37_read,Pancakes or waffles? Choose wisely!
+q37_reveal,Waffles! Squared.
+q38_read,Books or movies? No judging!
+q38_reveal,Movies! Action.
+q39_read,City or countryside? Honk or moo!
+q39_reveal,City! Honk.
+q40_read,Hot or cold? Quick!
+q40_reveal,Cold! Brr.
+q41_read,Call or text? Be honest!
+q41_reveal,Text! Sent.
+q42_read,"Train, plane or car? Hop in!"
+q42_reveal,Train! All aboard.
+q43_read,Spring or fall? Flowers or leaves!
+q43_reveal,Fall! Dropped.
+q44_read,Odd or even? Don't overthink!
+q44_reveal,Even! Split it.
+q45_read,Up or down? Last chance!
+q45_reveal,Up! Peak.
+b5_intro,"Bonus! Pick a door: 1, 2, 3 or 4!"
+b5_reveal,Door 3! Match me?
+scoreboard,Score time! Forty-eight or more? Untrickable.
+outro,Comment your score and rank!
