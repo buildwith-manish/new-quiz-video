@@ -29,7 +29,6 @@ export const OddThumb: React.FC = () => {
           </div>
         ))}
       </div>
-      <div style={{position: 'absolute', right: 26, top: 24, padding: '10px 26px', borderRadius: 999, background: YELLOW, color: '#050A1C', fontSize: 34, fontWeight: 900, transform: 'rotate(5deg)', boxShadow: '0 10px 22px rgba(0,0,0,0.5)'}}>45 PUZZLES</div>
     </AbsoluteFill>
   );
 };
