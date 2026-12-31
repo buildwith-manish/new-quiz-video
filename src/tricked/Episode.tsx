@@ -170,7 +170,7 @@ const sfxFor = (s: Scene): SfxEvent[] => {
   return out;
 };
 
-export const Tricked: React.FC = () => {
+export const Tricked: React.FC<{voice?: boolean}> = ({voice = true}) => {
   useKitFonts();
   const frame = useCurrentFrame();
   const {width} = useVideoConfig();
@@ -198,14 +198,14 @@ export const Tricked: React.FC = () => {
           <SfxTrack events={sfxFor(x)} fps={FPS} />
         </Sequence>
       ))}
-      {scenes.map((x) =>
+      {voice && scenes.map((x) =>
         cuesFor(x).map((c) => (
           <Sequence key={c.id} name={c.id} from={x.from + Math.round(c.at * FPS)} layout="none">
             <Audio src={staticFile(`voiceover/${c.id}.mp3`)} />
           </Sequence>
         )),
       )}
-      <Audio name="music" src={staticFile('tricked/music.mp3')} loop loopVolumeCurveBehavior="extend" volume={musicVolume} />
+      <Audio name="music" src={staticFile('tricked/music.mp3')} loop loopVolumeCurveBehavior="extend" volume={(f) => musicVolume(f, voice)} />
     </AbsoluteFill>
   );
 };

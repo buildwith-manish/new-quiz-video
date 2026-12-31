@@ -21,9 +21,8 @@ export type Scene = {from: number; frames: number} & (
 
 export const clipSec = clips as Record<string, number>;
 const sec = (id: string): number => {
-  const d = clipSec[id];
-  if (!d) throw new Error(`no voice clip: ${id}`);
-  return d;
+  /** A line with no recording gets an estimated length and stays silent. */
+  return clipSec[id] ?? 2.5;
 };
 const pad = (n: number) => String(n).padStart(2, '0');
 /** Clip ids for one round. */
@@ -40,7 +39,8 @@ export const HOOK = (() => {
 
 export type Cue = {id: string; at: number};
 /** When each clip starts, in seconds from the start of its scene. */
-export const cuesFor = (s: Scene): Cue[] => {
+export const cuesFor = (s: Scene): Cue[] => allCues(s).filter((c) => c.id in clipSec);
+const allCues = (s: Scene): Cue[] => {
   if (s.kind === 'hook') return [{id: 'hook', at: 0.1}, {id: 'hook_reveal', at: HOOK.reveal + 0.05}, {id: 'hook_title', at: HOOK.title + 0.15}];
   if (s.kind === 'level') return [{id: `l${s.level + 1}_intro`, at: 0.3}];
   if (s.kind === 'ranks') return [{id: 'scoreboard', at: 0.5}, {id: 'outro', at: 0.5 + sec('scoreboard') + 0.5}];

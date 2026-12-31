@@ -10,10 +10,10 @@ const spoken = scenes.flatMap((s) => cuesFor(s).map((c) => {
   return [from, from + clipSec[c.id] * FPS];
 }));
 
-export const musicVolume = (frame: number): number => {
+export const musicVolume = (frame: number, voice = true): number => {
   /** Frames to the nearest spoken line; 0 while someone is speaking. */
   let gap = RAMP;
-  for (const [from, to] of spoken) gap = Math.min(gap, Math.max(0, from - frame, frame - to));
+  for (const [from, to] of voice ? spoken : []) gap = Math.min(gap, Math.max(0, from - frame, frame - to));
   const fade = Math.max(0, Math.min(1, frame / FPS, (totalFrames - frame) / (3 * FPS)));
   return (UNDER_VOICE + (OPEN - UNDER_VOICE) * (gap / RAMP)) * fade;
 };

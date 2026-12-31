@@ -8,7 +8,9 @@
     "typecheck": "tsc --noEmit",
     "test:unit": "vitest run --passWithNoTests",
     "render": "remotion render src/index.ts DontSay out/dontsay.mp4",
-    "render:tricked-4k": "remotion render src/index.ts Tricked out/tricked.mp4 --scale=1.5 --crf=17 --x264-preset=slow --audio-bitrate=320k"
+    "render:tricked-4k": "remotion render src/index.ts Tricked out/tricked.mp4 --scale=1.5 --crf=17 --x264-preset=slow --audio-bitrate=320k",
+    "voice": "python3 scripts/voiceover-import.py",
+    "voice:script": "node scripts/voiceover-script.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",
