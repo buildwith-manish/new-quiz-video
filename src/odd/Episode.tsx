@@ -4,6 +4,7 @@ import {useKitFonts} from '../kit/tokens';
 import {Background, FONT, GOLD as CYAN, RED, glass, pop} from '../dontsay/ui';
 import {BonusStage, headlineFor} from './Bonus';
 import {Intro} from './Intro';
+import {Music} from './Music';
 import {FPS, HOOK, INTRO, ROUNDS, STARTS, cardSec, roundFrames, voiceCues, hasVoice} from './data';
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -82,6 +83,7 @@ export const OddOneOut: React.FC<{voice?: boolean}> = ({voice = true}) => {
     <AbsoluteFill style={{background: '#060814'}}>
       <div style={{position: 'absolute', width: 1280, height: 720, transform: `scale(${width / 1280})`, transformOrigin: '0 0', overflow: 'hidden', color: '#fff', fontFamily: FONT}}>
         <Background t={t} accent={CYAN} frame={false} />
+        <Music voice={voice} />
         <Sequence durationInFrames={Math.round(HOOK * FPS)} layout="none">
           <Intro t={t} length={HOOK} />
           {voice && hasVoice('hook') && <Sequence from={Math.round(0.2 * FPS)} layout="none"><Audio src={staticFile('voiceover-odd/hook.mp3')} /></Sequence>}

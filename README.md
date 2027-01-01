@@ -13,6 +13,7 @@
 45 puzzles (9 per level) + 5 bonus rounds, one after each level. 2560x1440 at 60 fps, preset `final-4k` renders 3840x2160.
 
 - Compositions: `OddOneOut` (the video, about 9:15) and `OddOneOutThumb` (the thumbnail, same look as `DontSayThumb`).
+- Music: `public/music/odd-main.mp3` (Levels 1-3) and `odd-final.mp3` (Level 4 to the end), wired in `src/odd/Music.tsx`.
 - Grids 3x3, 4x3, 4x4, 5x4, 6x4 with timers 6, 6, 7, 8, 10 s. Odd tile positions are fixed numbers in `src/odd/data.ts`.
 - Bonus rounds (`BONUS` in `src/odd/data.ts`, games in `src/odd/Bonus.tsx`): what vanished, follow the cup, count the bees, find the only pair, scrambled picture.
 - Art: `python3 scripts/odd_art.py` draws every a/b pair (needs `cairosvg`), `python3 scripts/odd_prepare.py [n ...]` cuts the white backgrounds
